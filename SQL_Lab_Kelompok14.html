@@ -1,0 +1,2453 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQL Lab Kelompok 14</title>
+<style>
+:root{--bg:#f3f5ef;--surface:#ffffff;--surface-alt:#f8faf6;--border:#dce3da;--ink:#16302a;--muted:#526b62;--accent:#1f6151;--accent-hover:#174c3f;--accent-soft:#e6f0ec;--ring:#8aa653;--shadow:0 1px 3px rgba(19,60,53,.06),0 6px 18px rgba(19,60,53,.04)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#113730 0%,#1a4d42 100%);color:#f4fbef;border-bottom:1px solid #0e2e28}
+.header-inner{max-width:1380px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand p{margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#b8d8a6;font-weight:600}
+h1{font-size:clamp(19px,2.4vw,24px);line-height:1.2;margin:2px 0 0;letter-spacing:-.02em}
+nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.case-nav-select{background:rgba(255,255,255,.12);color:#f4fbef;border:1px solid rgba(255,255,255,.25);padding:7px 12px;border-radius:8px;font-size:13.5px;font-weight:500;max-width:360px}
+.case-nav-select option,.case-nav-select optgroup{background:#133c35;color:#f4fbef}
+.nav-btn{background:rgba(255,255,255,.1);color:#eaf6ec;border:1px solid rgba(255,255,255,.2);padding:7px 11px;border-radius:8px;font-size:13px;font-weight:600}
+.nav-btn:hover:not(:disabled){background:rgba(255,255,255,.2)}
+.nav-btn:disabled{opacity:.45;cursor:not-allowed}
+.progress-pill{background:rgba(194,223,175,.18);color:#d7efc8;border:1px solid rgba(194,223,175,.3);padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:600}
+.case-tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border:1px solid #c6dcd3;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;margin-bottom:6px}
+main{max-width:1080px;margin:auto;padding:18px 20px 40px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+.workspace{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card{border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+.case-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h2{font-size:18px;margin:0;letter-spacing:-.015em}
+h3{font-size:15.5px;margin:0}
+p{margin:6px 0 0}
+#prompt{color:#27463e;font-size:14.5px;line-height:1.6;margin-top:8px}
+details{margin-top:10px;background:var(--surface-alt);border:1px solid var(--border);border-radius:9px;padding:7px 11px;font-size:13.5px}
+summary{cursor:pointer;font-weight:600;color:var(--accent);user-select:none}
+details p{margin:6px 0 2px;color:var(--muted)}
+button,select{font:inherit;border:1px solid #c5d3c9;background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13.5px;font-weight:500;transition:background .15s,border-color .15s}
+button:hover{background:#f3f7f4;border-color:#a8bdb0}
+.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn-soft{background:var(--accent-soft);color:var(--accent);border-color:#c6dcd3}
+.btn-soft:hover{background:#d7e8e1}
+.btn-check{background:#eef6e8;color:#27531d;border-color:#b8d4a6}
+.btn-check:hover{background:#e1f0d7}
+.check-banner{border-radius:10px;padding:11px 14px;font-size:14px;margin-bottom:10px;border:1px solid;line-height:1.5}
+.check-pass{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}
+.check-fail{background:#fffbeb;color:#92400e;border-color:#fde68a}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.editor-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+label{font-weight:650;font-size:14px}
+.editor-shell{position:relative;border-radius:10px;background:#0f231e;border:1px solid #1d3c34;overflow:hidden}
+#lineNumbers{position:absolute;top:0;bottom:0;left:0;width:46px;padding:14px 10px 48px 6px;text-align:right;font:14.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#5f8377;background:#0b1c18;border-right:1px solid #1b3830;user-select:none;overflow:hidden;white-space:pre}
+.editor-wrap{position:relative;margin-left:46px;min-width:0;overflow:hidden}
+.editor-wrap pre,.editor-wrap textarea{margin:0;padding:14px 15px;font:14.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:normal;tab-size:2;white-space:pre;word-wrap:normal;overflow-wrap:normal;border:0;width:100%}
+#highlightWrap{position:absolute;inset:0;pointer-events:none;overflow:hidden;color:#effbec}
+#highlight{display:inline-block;min-width:100%;padding-right:48px;padding-bottom:48px;font:inherit;white-space:inherit;overflow-wrap:inherit}
+textarea{position:relative;display:block;min-height:240px;resize:vertical;background:transparent;color:transparent;caret-color:#effbec;overflow:auto;scrollbar-width:thin;scrollbar-color:#2e554a #0f231e}
+textarea::-webkit-scrollbar{width:10px;height:10px}
+textarea::-webkit-scrollbar-track{background:#0f231e}
+textarea::-webkit-scrollbar-thumb{background:#2e554a;border-radius:5px;border:2px solid #0f231e}
+textarea::-webkit-scrollbar-corner{background:#0f231e}
+textarea::selection{background:rgba(138,166,83,.38);color:transparent}
+textarea::placeholder{color:#7da094}
+.tok-kw{color:#7dd3fc}.tok-fn{color:#fcd34d}.tok-str{color:#a7f3d0}.tok-qid{color:#f9a8d4}.tok-num{color:#fda4af}.tok-cmt{color:#76978c}.tok-op{color:#c2dfaf}.tok-tbl{color:#c4b5fd}
+.editor-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:var(--muted)}
+#feedback{min-height:18px;color:var(--accent);font-weight:500;margin:0}
+.shortcuts{display:flex;gap:10px;flex-wrap:wrap}
+.shortcuts code{background:var(--surface-alt);border:1px solid var(--border);padding:1px 5px;border-radius:4px;font-size:11.5px}
+.result-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#execMeta{font-size:12.5px;color:var(--muted);font-weight:500}
+#resultList{display:flex;flex-direction:column;gap:12px}
+.result-item{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--surface-alt)}
+.result-item-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:12.5px;color:var(--muted)}
+.result-item-head code{color:var(--ink);font-weight:600}
+.ok-msg{color:#1b5e3a;font-size:13.5px;margin:4px 0;font-weight:500}
+.error{background:#fdf2f2;color:#991b1b;border:1px solid #f5c2c2;border-radius:8px;padding:10px 12px;font-size:13.5px;margin:4px 0}
+.null-val{color:#81978f;font-style:italic;font-size:12.5px}
+.ref-panel{position:sticky;top:16px;display:flex;flex-direction:column;gap:14px}
+.ref-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ref-sub{font-size:12.5px;color:var(--muted);margin:0 0 6px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+#columns{padding:0;margin:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+#columns li{margin:0}
+#columns code{display:inline-block;cursor:pointer;padding:3px 8px;border-radius:6px;background:var(--surface-alt);border:1px solid var(--border);font-size:12px;transition:background .12s,border-color .12s}
+#columns code:hover{background:var(--accent-soft);border-color:#9fc2b4;color:var(--accent)}
+.preview-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+#count{font-size:12px;color:var(--muted);margin:0}
+.scroll{overflow:auto;max-height:330px;border:1px solid var(--border);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid #e7ece5;white-space:nowrap}
+th{position:sticky;top:0;background:#eaf1e5;font-weight:650;font-size:12.5px;z-index:1}
+tbody tr:nth-child(even){background:#fafcf9}
+tbody tr:hover{background:#f0f6ee}
+code{overflow-wrap:anywhere;font-size:12.5px}
+[data-theme="dark"]{--bg:#16181d;--surface:#1e2127;--surface-alt:#191c22;--border:#2c313c;--ink:#abb2bf;--muted:#7f848e;--accent:#61afef;--accent-hover:#4d9de0;--accent-soft:#232c3a;--ring:#61afef;--shadow:none}
+[data-theme="dark"] header{background:#16181d;color:#d7dae0;border-bottom:1px solid #2c313c}
+[data-theme="dark"] .brand p{color:#98c379}
+[data-theme="dark"] h1,[data-theme="dark"] h2,[data-theme="dark"] h3{color:#d7dae0}
+[data-theme="dark"] #prompt{color:#abb2bf}
+[data-theme="dark"] .case-nav-select,[data-theme="dark"] .nav-btn{background:#1e2127;color:#d7dae0;border-color:#2c313c}
+[data-theme="dark"] .case-nav-select option,[data-theme="dark"] .case-nav-select optgroup{background:#1e2127;color:#d7dae0}
+[data-theme="dark"] .nav-btn:hover:not(:disabled){background:#282c34;border-color:#3e4451}
+[data-theme="dark"] .progress-pill{background:#23272e;color:#98c379;border-color:#2c313c}
+[data-theme="dark"] .case-tag{background:#232c3a;color:#61afef;border-color:#2c3b52}
+[data-theme="dark"] button,[data-theme="dark"] select{background:#23272e;color:#abb2bf;border-color:#2c313c}
+[data-theme="dark"] button:hover{background:#2c313c;border-color:#3e4451}
+[data-theme="dark"] .primary{background:#528bff;color:#ffffff;border-color:#528bff}
+[data-theme="dark"] .primary:hover{background:#3d78f0;border-color:#3d78f0}
+[data-theme="dark"] .btn-soft{background:#232c3a;color:#61afef;border-color:#2c3b52}
+[data-theme="dark"] .btn-soft:hover{background:#2a3547}
+[data-theme="dark"] .btn-check{background:#1f2d24;color:#98c379;border-color:#2c4232}
+[data-theme="dark"] .btn-check:hover{background:#26382c}
+[data-theme="dark"] .check-pass{background:#1b2b22;color:#98c379;border-color:#2c4a38}
+[data-theme="dark"] .check-fail{background:#2b2519;color:#e5c07b;border-color:#4a3e24}
+[data-theme="dark"] .ok-msg{color:#98c379}
+[data-theme="dark"] .error{background:#2c1d20;color:#e06c75;border-color:#4c2b31}
+[data-theme="dark"] .editor-shell{background:#1e2127;border-color:#2c313c}
+[data-theme="dark"] #lineNumbers{background:#191c22;color:#4b5263;border-right-color:#2c313c}
+[data-theme="dark"] #highlightWrap{color:#abb2bf}
+[data-theme="dark"] textarea{caret-color:#528bff;scrollbar-color:#3e4451 #1e2127}
+[data-theme="dark"] textarea::-webkit-scrollbar-track{background:#1e2127}
+[data-theme="dark"] textarea::-webkit-scrollbar-thumb{background:#3e4451;border-color:#1e2127}
+[data-theme="dark"] textarea::-webkit-scrollbar-corner{background:#1e2127}
+[data-theme="dark"] textarea::selection{background:rgba(97,175,239,.25)}
+[data-theme="dark"] textarea::placeholder{color:#5c6370}
+[data-theme="dark"] .tok-kw{color:#c678dd}
+[data-theme="dark"] .tok-fn{color:#61afef}
+[data-theme="dark"] .tok-str{color:#98c379}
+[data-theme="dark"] .tok-qid{color:#e5c07b}
+[data-theme="dark"] .tok-num{color:#d19a66}
+[data-theme="dark"] .tok-cmt{color:#5c6370}
+[data-theme="dark"] .tok-op{color:#56b6c2}
+[data-theme="dark"] .tok-tbl{color:#e06c75}
+[data-theme="dark"] #columns code:hover{background:#232c3a;border-color:#2c3b52;color:#61afef}
+[data-theme="dark"] th{background:#23272e;color:#d7dae0}
+[data-theme="dark"] th,[data-theme="dark"] td{border-bottom-color:#2c313c}
+[data-theme="dark"] tbody tr:nth-child(even){background:#191c22}
+[data-theme="dark"] tbody tr:hover{background:#252932}
+[data-theme="dark"] .null-val{color:#5c6370}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.ref-panel{position:static}}
+</style>
+</head>
+<body>
+<header>
+<div class="header-inner">
+<div class="brand"><p>Tugas Besar PSBD · Kelompok 14</p><h1>SQL Lab Penyewaan Alat Camping</h1></div>
+<nav id="cases" aria-label="Pilih studi kasus">
+<span class="progress-pill" id="progressBadge">0/18 Selesai</span>
+<button type="button" class="nav-btn" id="prevCase" title="Soal sebelumnya">◀</button>
+<select id="caseSelect" class="case-nav-select" aria-label="Daftar soal latihan"></select>
+<button type="button" class="nav-btn" id="nextCase" title="Soal berikutnya">▶</button>
+<button type="button" class="nav-btn" id="themeToggle" title="Ganti tema Light / One Dark Pro Night Flat"></button>
+<button type="button" class="nav-btn" id="soundToggle" title="Aktifkan / matikan efek suara"></button>
+</nav>
+</div>
+</header>
+<main>
+<div class="grid">
+<div class="workspace">
+<section class="card">
+<span class="case-tag" id="caseTag"></span>
+<div class="case-head"><h2 id="caseTitle"></h2><button type="button" id="complete"></button></div>
+<p id="prompt"></p>
+<details><summary>Petunjuk</summary><p id="hint"></p></details>
+</section>
+<section class="card">
+<div class="editor-toolbar">
+<label for="editor">Draft Oracle SQL</label>
+<div class="controls">
+<button type="button" class="primary" id="runCurrent" title="Jalankan perintah di posisi kursor (Ctrl+Enter)">Jalankan Perintah</button>
+<button type="button" class="btn-soft" id="runAll" title="Jalankan semua perintah (Ctrl+Shift+Enter)">Jalankan Semua</button>
+<button type="button" class="btn-check" id="check" title="Koreksi hasil query terhadap kunci jawaban studi kasus">Periksa Jawaban</button>
+<button type="button" id="resetDb" hidden>Reset data</button>
+</div>
+</div>
+<div class="editor-shell"><div id="lineNumbers" aria-hidden="true">1</div><div class="editor-wrap"><pre id="highlightWrap" aria-hidden="true"><code id="highlight"></code></pre><textarea id="editor" spellcheck="false" placeholder="SELECT …&#10;FROM …"></textarea></div></div>
+<div class="editor-footer">
+<p id="feedback" role="status"></p>
+<div class="shortcuts"><span><code>Ctrl+Enter</code> perintah aktif</span><span><code>Ctrl+Shift+Enter</code> semua</span></div>
+</div>
+</section>
+<section id="resultBox" class="card" hidden>
+<div class="result-head"><h3>Hasil query</h3><span id="execMeta"></span></div>
+<div id="resultList"></div>
+</section>
+</div>
+</div>
+</main>
+<script>
+const data = {"ALAT": {"columns": ["ID_ALAT", "NAMA_ALAT", "MERK", "DESKRIPSI", "KONDISI", "HARGA_SEWA", "STOK_TERSEDIA", "STOK_TOTAL", "KATEGORI_ID_KATEGORI"], "visible": ["ID_ALAT", "NAMA_ALAT", "MERK", "DESKRIPSI", "KONDISI", "HARGA_SEWA", "STOK_TERSEDIA", "STOK_TOTAL", "KATEGORI_ID_KATEGORI"], "rows": [[1, "Tenda Dome Kapasitas 2 Orang", "Eiger", "Tenda double layer anti hujan dengan frame alloy ringan untuk 2 pendaki", "Baik", 45000, 10, 12, 1], [2, "Tenda Dome Kapasitas 4 Orang", "Consina", "Tenda keluarga kecil dengan teras depan luas dan sirkulasi udara baik", "Baik", 65000, 8, 10, 1], [3, "Tenda Ultralight 2P", "Naturehike", "Tenda Cloud Up 2 dengan bahan nylon silicon 20D super ringan 1.5 kg", "Sangat Baik", 75000, 6, 8, 1], [4, "Tenda Kapasitas 6 Orang", "Arei", "Tenda besar dua ruang cocok untuk camping keluarga atau kelompok", "Baik", 95000, 5, 6, 1], [5, "Tenda Tunnel 3 Orang", "Quechua", "Tenda tahan angin kencang dengan dua pintu akses dan vestibule", "Baik", 60000, 7, 8, 1], [6, "Sleeping Bag Polar Bulu", "Eiger", "Kantong tidur lapisan polar tebal nyaman hingga suhu 10 derajat celcius", "Baik", 20000, 18, 22, 2], [7, "Sleeping Bag Dacron Mummy", "Consina", "Model mummy menjaga panas tubuh optimal untuk pendakian gunung tinggi", "Baik", 25000, 14, 16, 2], [8, "Matras Spon Gulung Aluminium", "Arei", "Matras busa lapis foil penahan dingin tanah ukuran 180x60 cm", "Baik", 10000, 25, 30, 2], [9, "Matras Angin Ultralight", "Naturehike", "Matras tiup dengan bantal bawaan kompak saat dilipat", "Sangat Baik", 30000, 9, 10, 2], [10, "Bantal Tiup Camping", "Decathlon", "Bantal angin ergonomis berlapis kain lembut tidak berisik", "Baik", 8000, 15, 18, 2], [11, "Carrier 60 Liter", "Eiger", "Tas gunung dengan backsystem jaring sirkulasi udara plus raincover", "Baik", 45000, 11, 14, 3], [12, "Carrier 50 Liter", "Consina", "Tas pendakian Tarebbi 50L dengan kompartemen bawah terpisah", "Baik", 40000, 10, 12, 3], [13, "Carrier 75 Liter Ekspedisi", "Osprey", "Tas kapasitas besar dengan hipbelt empuk untuk perjalanan multi hari", "Sangat Baik", 70000, 5, 6, 3], [14, "Daypack 25 Liter Summit", "Arei", "Tas harian ringan untuk summit attack atau wisata alam singkat", "Baik", 20000, 14, 15, 3], [15, "Kompor Portable Kotak", "Winn Gas", "Kompor gas kaleng dengan pemantik otomatis dan koper plastik", "Baik", 20000, 16, 20, 4], [16, "Kompor Windproof Bunga", "Kovar", "Kompor lipat dengan pelindung angin kelopak untuk memasak di puncak", "Baik", 18000, 15, 18, 4], [17, "Nesting Cooking Set DS-300", "Alocs", "Set panci, wajan, teko aluminium anodized untuk 3-4 orang", "Baik", 22000, 14, 16, 4], [18, "Grill Pan BBQ Lipat", "Naturehike", "Panggangan daging anti lengket dengan kaki lipat untuk camp ceria", "Baik", 25000, 8, 10, 4], [19, "Set Alat Makan Lipat Titanium", "Toaks", "Sendok, garpu, dan pisau lipat ringan dengan kantong penyimpanan", "Sangat Baik", 10000, 18, 20, 4], [20, "Headlamp LED Rechargeable", "Black Diamond", "Lampu kepala 350 lumens tahan percikan air dengan mode cahaya merah", "Sangat Baik", 20000, 15, 18, 5], [21, "Lentera Tenda Gantung LED", "Eiger", "Lampu penerangan dalam tenda 3 mode kecerahan dengan pengait", "Baik", 15000, 16, 20, 5], [22, "Powerbank Outdoor 20000mAh", "Anker", "Pengisi daya tahan benturan dengan dua port fast charging", "Baik", 25000, 10, 12, 5], [23, "Senter Sorot Jarak Jauh", "Nitecore", "Senter aluminium taktis 1000 lumens untuk jalur malam hari", "Sangat Baik", 25000, 8, 10, 5], [24, "Kursi Lipat Camping Portable", "Speeds", "Kursi lipat rangka baja ringan dengan tempat botol di sandaran tangan", "Baik", 18000, 20, 24, 6], [25, "Meja Lipat Aluminium Roll", "Naturehike", "Meja gulung aluminium kokoh ukuran sedang untuk 4 orang", "Baik", 25000, 10, 12, 6], [26, "Kursi Moon Chair Ultralight", "Consina", "Kursi santai lipat rangka alloy 7075 bobot hanya 900 gram", "Sangat Baik", 25000, 10, 12, 6], [27, "Jaket Gunung Waterproof Pria", "Eiger", "Jaket lapisan seam-sealed anti angin dan hujan ukuran L/XL", "Baik", 35000, 12, 15, 7], [28, "Jaket Gunung Waterproof Wanita", "Consina", "Jaket pendakian tahan air dan bernapas ukuran M/L", "Baik", 35000, 10, 12, 7], [29, "Jas Hujan Ponco Lengan", "Eiger", "Ponco tebal anti sobek dapat menutupi tubuh sekaligus carrier", "Baik", 15000, 18, 20, 7], [30, "Sarung Tangan Polar Thermal", "Arei", "Sarung tangan hangat anti angin dengan grip telapak anti selip", "Baik", 10000, 16, 20, 7], [31, "Sepatu Hiking Mid-Cut", "Eiger", "Sepatu gunung sol Vibram anti licin ukuran 40-43", "Baik", 40000, 9, 12, 8], [32, "Sepatu Trail Running", "Salomon", "Sepatu ringan untuk jalur berbatu dan tanah basah ukuran 39-42", "Sangat Baik", 45000, 7, 8, 8], [33, "Gaiter Pelindung Kaki", "Consina", "Pelindung betis hingga punggung sepatu dari pasir, lumpur, dan pacet", "Baik", 12000, 14, 16, 8], [34, "Hammock Single Parasut", "Arei", "Ayunan gantung nylon ripstop lengkap dengan webbing 2.5 meter", "Baik", 15000, 15, 18, 9], [35, "Flysheet 3x4 Meter", "Eiger", "Terpal pelindung hujan dan panas lengkap dengan tali pengikat", "Baik", 20000, 12, 15, 9], [36, "Tiang Flysheet Aluminium", "Naturehike", "Sepasang tiang penyangga flysheet tinggi maksimal 2 meter", "Baik", 15000, 10, 12, 9], [37, "Trekking Pole Aluminium", "Naturehike", "Tongkat daki sistem kunci cepat dengan pegangan busa EVA", "Baik", 15000, 18, 22, 10], [38, "Trekking Pole Carbon Lipat", "Black Diamond", "Tongkat super ringan lipat tiga untuk pendakian cepat", "Sangat Baik", 25000, 8, 10, 10], [39, "Kompas Bidik Cairan", "Suunto", "Kompas navigasi darat presisi tinggi dengan klinometer", "Sangat Baik", 15000, 8, 10, 11], [40, "Paket P3K dan Emergency Blanket", "Eiger", "Tas obat dasar lengkap plus selimut aluminium penahan hipotermia", "Baik", 15000, 14, 15, 11], [41, "Handy Talkie Dual Band", "Baofeng", "Radio komunikasi jarak jauh untuk koordinasi rombongan pendaki", "Baik", 25000, 10, 12, 11], [42, "Water Bladder 2 Liter", "Consina", "Kantong air minum fleksibel dengan selang sedot untuk dalam carrier", "Baik", 15000, 12, 14, 12], [43, "Jerigen Air Lipat 10 Liter", "Naturehike", "Wadah penyimpanan air bersih di area camp dengan keran tuang", "Baik", 12000, 12, 15, 12], [44, "Termos Vakum Stainless 1L", "Eiger", "Botol insulasi menjaga air panas hingga 12 jam di suhu dingin", "Baik", 15000, 10, 12, 12], [45, "Multi-Tool Tang dan Pisau Lipat", "Victorinox", "Alat serbaguna untuk perbaikan darurat peralatan selama camping", "Sangat Baik", 18000, 8, 10, 13], [46, "Fire Starter dan Tali Paracord", "Eiger", "Pemantik api tahan air lengkap dengan 15 meter tali paracord", "Baik", 10000, 14, 15, 13], [47, "Cooler Box 24 Liter", "Lion Star", "Kotak pendingin penyimpanan minuman dan bahan makanan segar", "Baik", 30000, 6, 8, 14], [48, "Dry Bag Waterproof 20L", "Naturehike", "Tas kedap air melindungi pakaian dan elektronik dari hujan deras", "Baik", 15000, 14, 16, 14], [49, "Tikar Piknik Anti Air 2x2m", "Arei", "Alas duduk lipat motif kotak anti lembap untuk area santai", "Baik", 15000, 12, 15, 15], [50, "Set Pasak Besi dan Palu Tenda", "Naturehike", "12 pasak baja tahan bengkok lengkap dengan palu pencabut pasak", "Baik", 15000, 12, 14, 15]]}, "DETAIL_JAMINAN": {"columns": ["JAMINAN_ID_JAMINAN", "PENYEWAAN_ID_PENYEWAAN"], "visible": ["JAMINAN_ID_JAMINAN", "PENYEWAAN_ID_PENYEWAAN"], "rows": [[1, 1], [2, 2], [3, 3], [4, 4], [5, 5], [6, 6], [7, 7], [8, 8], [9, 9], [10, 10], [11, 11], [12, 12], [13, 13], [14, 14], [15, 15], [16, 16], [17, 17], [18, 18], [19, 19], [20, 20], [21, 21], [22, 22], [23, 23], [24, 24], [25, 25], [26, 26], [27, 27], [28, 28], [29, 29], [30, 30], [31, 31], [32, 32], [33, 33], [34, 34], [35, 35], [36, 36], [37, 37], [38, 38], [39, 39], [40, 40], [41, 41], [42, 42], [43, 43], [44, 44], [45, 45], [46, 46], [47, 47], [48, 48], [49, 49], [50, 50], [51, 51], [52, 52], [53, 53], [54, 54], [55, 55], [56, 56], [57, 57], [58, 58], [59, 59], [60, 60], [61, 61], [62, 62], [63, 63], [64, 64], [65, 65], [66, 66], [67, 67], [68, 68], [69, 69], [70, 70], [71, 71], [72, 72], [73, 73], [74, 74], [75, 75], [76, 76], [77, 77], [78, 78], [79, 79], [80, 80], [81, 81], [82, 82], [83, 83], [84, 84], [85, 85], [86, 86], [87, 87], [88, 88], [89, 89], [90, 90], [91, 91], [92, 92], [93, 93], [94, 94], [95, 95], [96, 96], [97, 97], [98, 98], [99, 99], [100, 100]]}, "DETAIL_PENYEWAAN": {"columns": ["ID_DETAIL_PENYEWAAN", "JUMLAH", "SUB_TOTAL", "PENYEWAAN_ID_PENYEWAAN", "ALAT_ID_ALAT"], "visible": ["ID_DETAIL_PENYEWAAN", "JUMLAH", "SUB_TOTAL", "PENYEWAAN_ID_PENYEWAAN", "ALAT_ID_ALAT"], "rows": [[1, 1, 90000, 1, 1], [2, 1, 130000, 2, 2], [3, 1, 75000, 3, 3], [4, 1, 190000, 4, 4], [5, 1, 60000, 5, 5], [6, 1, 40000, 6, 6], [7, 1, 50000, 7, 7], [8, 1, 20000, 8, 8], [9, 1, 60000, 9, 9], [10, 1, 16000, 10, 10], [11, 1, 90000, 11, 11], [12, 1, 80000, 12, 12], [13, 1, 140000, 13, 13], [14, 1, 40000, 14, 14], [15, 1, 40000, 15, 15], [16, 1, 36000, 16, 16], [17, 1, 44000, 17, 17], [18, 1, 50000, 18, 18], [19, 1, 20000, 19, 19], [20, 1, 40000, 20, 20], [21, 1, 30000, 21, 21], [22, 1, 50000, 22, 22], [23, 1, 50000, 23, 23], [24, 1, 36000, 24, 24], [25, 1, 50000, 25, 25], [26, 1, 50000, 26, 26], [27, 1, 70000, 27, 27], [28, 1, 70000, 28, 28], [29, 1, 30000, 29, 29], [30, 1, 20000, 30, 30], [31, 1, 80000, 31, 31], [32, 1, 90000, 32, 32], [33, 1, 24000, 33, 33], [34, 1, 30000, 34, 34], [35, 1, 40000, 35, 35], [36, 1, 30000, 36, 36], [37, 1, 30000, 37, 37], [38, 1, 50000, 38, 38], [39, 1, 30000, 39, 39], [40, 1, 30000, 40, 40], [41, 1, 50000, 41, 41], [42, 1, 30000, 42, 42], [43, 1, 24000, 43, 43], [44, 1, 30000, 44, 44], [45, 1, 36000, 45, 45], [46, 1, 20000, 46, 46], [47, 1, 60000, 47, 47], [48, 1, 30000, 48, 48], [49, 1, 30000, 49, 49], [50, 1, 30000, 50, 50], [51, 1, 90000, 51, 1], [52, 1, 130000, 52, 2], [53, 1, 150000, 53, 3], [54, 1, 190000, 54, 4], [55, 1, 120000, 55, 5], [56, 1, 40000, 56, 6], [57, 1, 50000, 57, 7], [58, 1, 20000, 58, 8], [59, 1, 60000, 59, 9], [60, 1, 16000, 60, 10], [61, 1, 90000, 61, 11], [62, 1, 80000, 62, 12], [63, 1, 140000, 63, 13], [64, 1, 40000, 64, 14], [65, 1, 40000, 65, 15], [66, 1, 36000, 66, 16], [67, 1, 44000, 67, 17], [68, 1, 50000, 68, 18], [69, 1, 20000, 69, 19], [70, 1, 40000, 70, 20], [71, 1, 30000, 71, 21], [72, 1, 50000, 72, 22], [73, 1, 50000, 73, 23], [74, 1, 36000, 74, 24], [75, 1, 50000, 75, 25], [76, 1, 50000, 76, 26], [77, 1, 70000, 77, 27], [78, 1, 70000, 78, 28], [79, 1, 30000, 79, 29], [80, 1, 20000, 80, 30], [81, 1, 80000, 81, 31], [82, 1, 90000, 82, 32], [83, 1, 24000, 83, 33], [84, 1, 30000, 84, 34], [85, 1, 40000, 85, 35], [86, 1, 30000, 86, 36], [87, 1, 30000, 87, 37], [88, 1, 50000, 88, 38], [89, 1, 30000, 89, 39], [90, 1, 30000, 90, 40], [91, 1, 50000, 91, 41], [92, 1, 30000, 92, 42], [93, 1, 24000, 93, 43], [94, 1, 30000, 94, 44], [95, 1, 36000, 95, 45], [96, 1, 20000, 96, 46], [97, 1, 60000, 97, 47], [98, 1, 30000, 98, 48], [99, 1, 30000, 99, 49], [100, 1, 30000, 100, 50]]}, "JAMINAN": {"columns": ["ID_JAMINAN", "JENIS_JAMINAN", "STATUS_JAMINAN", "TANGGAL_DITERIMA", "TANGGAL_DIKEMBALIKAN"], "visible": ["ID_JAMINAN", "JENIS_JAMINAN", "STATUS_JAMINAN", "TANGGAL_DITERIMA", "TANGGAL_DIKEMBALIKAN"], "rows": [[1, "KTP Elektronik", "Dikembalikan", "2026-08-01", "2026-08-03"], [2, "SIM C", "Dikembalikan", "2026-08-02", "2026-08-04"], [3, "Kartu Tanda Mahasiswa", "Dikembalikan", "2026-08-03", "2026-08-04"], [4, "SIM A", "Dikembalikan", "2026-08-04", "2026-08-06"], [5, "KTP Elektronik", "Dikembalikan", "2026-08-05", "2026-08-06"], [6, "SIM C", "Dikembalikan", "2026-08-06", "2026-08-08"], [7, "Kartu Tanda Mahasiswa", "Dikembalikan", "2026-08-07", "2026-08-09"], [8, "KTP Elektronik", "Dikembalikan", "2026-08-08", "2026-08-10"], [9, "Paspor", "Dikembalikan", "2026-08-09", "2026-08-11"], [10, "SIM C", "Dikembalikan", "2026-08-10", "2026-08-12"], [11, "KTP Elektronik", "Dikembalikan", "2026-08-11", "2026-08-13"], [12, "Kartu Tanda Mahasiswa", "Dikembalikan", "2026-08-12", "2026-08-14"], [13, "SIM A", "Dikembalikan", "2026-08-14", "2026-08-16"], [14, "KTP Elektronik", "Dikembalikan", "2026-08-15", "2026-08-17"], [15, "SIM C", "Dikembalikan", "2026-08-16", "2026-08-18"], [16, "Kartu Tanda Mahasiswa", "Dikembalikan", "2026-08-17", "2026-08-19"], [17, "KTP Elektronik", "Dikembalikan", "2026-08-18", "2026-08-20"], [18, "SIM C", "Dikembalikan", "2026-08-19", "2026-08-21"], [19, "KTP Elektronik", "Dikembalikan", "2026-08-20", "2026-08-22"], [20, "Kartu Tanda Mahasiswa", "Dikembalikan", "2026-08-21", "2026-08-23"], [21, "SIM A", "Dikembalikan", "2026-08-22", "2026-08-24"], [22, "KTP Elektronik", "Dikembalikan", "2026-08-23", "2026-08-25"], [23, "SIM C", "Dikembalikan", "2026-08-24", "2026-08-26"], [24, "KTP Elektronik", "Dikembalikan", "2026-08-25", "2026-08-27"], [25, "Kartu Tanda Mahasiswa", "Dikembalikan", "2026-08-27", "2026-08-29"], [26, "KTP Elektronik", "Dikembalikan", "2026-08-28", "2026-08-30"], [27, "SIM C", "Dikembalikan", "2026-08-29", "2026-08-31"], [28, "Paspor", "Dikembalikan", "2026-09-01", "2026-09-03"], [29, "KTP Elektronik", "Dikembalikan", "2026-09-02", "2026-09-04"], [30, "Kartu Tanda Mahasiswa", "Dikembalikan", "2026-09-03", "2026-09-05"], [31, "SIM A", "Dikembalikan", "2026-09-04", "2026-09-06"], [32, "KTP Elektronik", "Dikembalikan", "2026-09-05", "2026-09-07"], [33, "SIM C", "Dikembalikan", "2026-09-06", "2026-09-08"], [34, "KTP Elektronik", "Dikembalikan", "2026-09-07", "2026-09-09"], [35, "Kartu Tanda Mahasiswa", "Dikembalikan", "2026-09-08", "2026-09-10"], [36, "KTP Elektronik", "Dikembalikan", "2026-09-10", "2026-09-12"], [37, "SIM C", "Dikembalikan", "2026-09-11", "2026-09-13"], [38, "KTP Elektronik", "Dikembalikan", "2026-09-12", "2026-09-14"], [39, "Kartu Tanda Mahasiswa", "Dikembalikan", "2026-09-13", "2026-09-15"], [40, "SIM A", "Dikembalikan", "2026-09-14", "2026-09-16"], [41, "KTP Elektronik", "Dikembalikan", "2026-09-15", "2026-09-17"], [42, "SIM C", "Dikembalikan", "2026-09-16", "2026-09-18"], [43, "KTP Elektronik", "Dikembalikan", "2026-09-17", "2026-09-19"], [44, "Kartu Tanda Mahasiswa", "Dikembalikan", "2026-09-18", "2026-09-20"], [45, "KTP Elektronik", "Dikembalikan", "2026-09-20", "2026-09-22"], [46, "SIM C", "Dikembalikan", "2026-09-21", "2026-09-23"], [47, "Paspor", "Dikembalikan", "2026-09-22", "2026-09-24"], [48, "KTP Elektronik", "Dikembalikan", "2026-09-23", "2026-09-25"], [49, "Kartu Tanda Mahasiswa", "Dikembalikan", "2026-09-24", "2026-09-26"], [50, "SIM A", "Dikembalikan", "2026-09-25", "2026-09-27"], [51, "KTP Elektronik", "Dikembalikan", "2026-10-01", "2026-10-03"], [52, "SIM C", "Dikembalikan", "2026-10-02", "2026-10-04"], [53, "Kartu Tanda Mahasiswa", "Dikembalikan", "2026-10-03", "2026-10-05"], [54, "KTP Elektronik", "Dikembalikan", "2026-10-04", "2026-10-06"], [55, "SIM C", "Dikembalikan", "2026-10-05", "2026-10-07"], [56, "KTP Elektronik", "Dikembalikan", "2026-10-06", "2026-10-08"], [57, "Kartu Tanda Mahasiswa", "Dikembalikan", "2026-10-07", "2026-10-09"], [58, "SIM A", "Dikembalikan", "2026-10-08", "2026-10-10"], [59, "KTP Elektronik", "Dikembalikan", "2026-10-09", "2026-10-11"], [60, "SIM C", "Dikembalikan", "2026-10-10", "2026-10-12"], [61, "KTP Elektronik", "Dikembalikan", "2026-10-12", "2026-10-14"], [62, "Kartu Tanda Mahasiswa", "Dikembalikan", "2026-10-13", "2026-10-15"], [63, "KTP Elektronik", "Dikembalikan", "2026-10-14", "2026-10-16"], [64, "SIM C", "Dikembalikan", "2026-10-15", "2026-10-17"], [65, "Paspor", "Dikembalikan", "2026-10-16", "2026-10-18"], [66, "KTP Elektronik", "Dikembalikan", "2026-10-17", "2026-10-19"], [67, "Kartu Tanda Mahasiswa", "Dikembalikan", "2026-10-18", "2026-10-20"], [68, "SIM A", "Dikembalikan", "2026-10-19", "2026-10-21"], [69, "KTP Elektronik", "Dikembalikan", "2026-10-20", "2026-10-22"], [70, "SIM C", "Dikembalikan", "2026-10-22", "2026-10-24"], [71, "KTP Elektronik", "Dikembalikan", "2026-10-23", "2026-10-25"], [72, "Kartu Tanda Mahasiswa", "Dikembalikan", "2026-10-24", "2026-10-26"], [73, "KTP Elektronik", "Dikembalikan", "2026-10-25", "2026-10-27"], [74, "SIM C", "Dikembalikan", "2026-10-26", "2026-10-28"], [75, "KTP Elektronik", "Dikembalikan", "2026-10-27", "2026-10-29"], [76, "Kartu Tanda Mahasiswa", "Dikembalikan", "2026-11-01", "2026-11-03"], [77, "SIM A", "Dikembalikan", "2026-11-02", "2026-11-04"], [78, "KTP Elektronik", "Dikembalikan", "2026-11-03", "2026-11-05"], [79, "SIM C", "Dikembalikan", "2026-11-04", "2026-11-06"], [80, "KTP Elektronik", "Dikembalikan", "2026-11-05", "2026-11-07"], [81, "Kartu Tanda Mahasiswa", "Dikembalikan", "2026-11-07", "2026-11-09"], [82, "KTP Elektronik", "Dikembalikan", "2026-11-08", "2026-11-10"], [83, "SIM C", "Dikembalikan", "2026-11-09", "2026-11-11"], [84, "Paspor", "Dikembalikan", "2026-11-10", "2026-11-12"], [85, "KTP Elektronik", "Dikembalikan", "2026-11-12", "2026-11-14"], [86, "Kartu Tanda Mahasiswa", "Dikembalikan", "2026-11-14", "2026-11-16"], [87, "SIM A", "Dikembalikan", "2026-11-15", "2026-11-17"], [88, "KTP Elektronik", "Dikembalikan", "2026-11-17", "2026-11-19"], [89, "SIM C", "Dikembalikan", "2026-11-19", "2026-11-21"], [90, "KTP Elektronik", "Dikembalikan", "2026-11-21", "2026-11-23"], [91, "Kartu Tanda Mahasiswa", "Ditahan", "2026-11-23", null], [92, "KTP Elektronik", "Ditahan", "2026-11-25", null], [93, "SIM C", "Ditahan", "2026-11-26", null], [94, "KTP Elektronik", "Ditahan", "2026-11-27", null], [95, "SIM A", "Ditahan", "2026-11-28", null], [96, "Kartu Tanda Mahasiswa", "Ditahan", "2026-11-29", null], [97, "KTP Elektronik", "Ditahan", "2026-11-30", null], [98, "SIM C", "Ditahan", "2026-12-01", null], [99, "KTP Elektronik", "Ditahan", "2026-12-01", null], [100, "Kartu Tanda Mahasiswa", "Ditahan", "2026-12-01", null]]}, "KATEGORI": {"columns": ["ID_KATEGORI", "NAMA_KATEGORI", "DESKRIPSI"], "visible": ["ID_KATEGORI", "NAMA_KATEGORI", "DESKRIPSI"], "rows": [[1, "Tenda Camping", "Berbagai jenis tenda dome, tenda keluarga, dan tenda ultralight tahan hujan"], [2, "Sleeping Bag dan Matras", "Perlengkapan tidur hangat untuk suhu dingin gunung serta matras spon dan angin"], [3, "Carrier dan Tas Gunung", "Tas ransel kapasitas besar dengan rangka punggung ergonomis untuk pendakian"], [4, "Peralatan Masak Outdoor", "Kompor portable, nesting, gas kaleng, dan alat makan praktis lapangan"], [5, "Penerangan dan Elektronik", "Headlamp, lentera tenda LED, senter jarak jauh, dan powerbank kapasitas besar"], [6, "Kursi dan Meja Lipat", "Furnitur lipat ringan berbahan aluminium dan kain oxford untuk area camp"], [7, "Jaket dan Pakaian Gunung", "Jaket waterproof windbreaker, jas hujan ponco, dan sarung tangan thermal"], [8, "Sepatu dan Gaiter", "Sepatu trekking anti selip dan pelindung kaki dari lumpur serta kerikil"], [9, "Hammock dan Flysheet", "Ayunan gantung nylon parasut dan terpal pelindung tambahan dari hujan dan angin"], [10, "Trekking Pole", "Tongkat bantu pendakian teleskopik berbahan duralumin dan carbon"], [11, "Navigasi dan Keselamatan", "Kompas bidik, peluit darurat, kotak P3K lapangan, dan selimut darurat"], [12, "Wadah Air dan Hidrasi", "Water bladder, jerigen lipat, dan botol minum insulasi suhu"], [13, "Alat Api dan Survival", "Pemantik magnesium, pisau lipat multifungsi, dan tali paracord"], [14, "Cooler Box dan Penyimpanan", "Kotak pendingin portabel dan dry bag tahan air untuk menjaga logistik"], [15, "Aksesori Camp Keluarga", "Tali jemuran portable, pasak tambahan, palu tenda, dan tikar piknik anti air"]]}, "PEMBAYARAN_NON_TUNAI": {"columns": ["ID_NONTUNAI", "JENIS_TRANSAKSI", "TANGGAL_BAYAR", "JUMLAH_PEMBAYARAN", "METODE_PEMBAYARAN", "BUKTI_PEMBAYARAN", "PENYEWAAN_ID_PENYEWAAN", "USER_ID_USER"], "visible": ["ID_NONTUNAI", "JENIS_TRANSAKSI", "TANGGAL_BAYAR", "JUMLAH_PEMBAYARAN", "METODE_PEMBAYARAN", "PENYEWAAN_ID_PENYEWAAN", "USER_ID_USER"], "rows": [[1, "Pelunasan", "2026-08-03", 45000, "QRIS", 1, 1], [2, "Pelunasan", "2026-08-04", 65000, "Transfer BCA", 2, 2], [3, "Pelunasan", "2026-08-04", 40000, "Transfer Mandiri", 3, 3], [4, "Pelunasan", "2026-08-06", 95000, "E-Wallet Dana", 4, 1], [5, "Pelunasan", "2026-08-06", 30000, "E-Wallet GoPay", 5, 2], [6, "Pelunasan", "2026-08-08", 20000, "Transfer BRI", 6, 3], [7, "Pelunasan", "2026-08-09", 25000, "QRIS", 7, 1], [8, "Pelunasan", "2026-08-10", 10000, "Transfer BCA", 8, 2], [9, "Pelunasan", "2026-08-11", 30000, "Transfer Mandiri", 9, 3], [10, "Pelunasan", "2026-08-12", 8000, "E-Wallet Dana", 10, 1], [11, "Pelunasan", "2026-08-13", 45000, "E-Wallet GoPay", 11, 2], [12, "Pelunasan", "2026-08-14", 40000, "Transfer BRI", 12, 3], [13, "Pelunasan", "2026-08-16", 70000, "QRIS", 13, 1], [14, "Pelunasan", "2026-08-17", 20000, "Transfer BCA", 14, 2], [15, "Pelunasan", "2026-08-18", 20000, "Transfer Mandiri", 15, 3], [16, "Pelunasan", "2026-08-19", 18000, "E-Wallet Dana", 16, 1], [17, "Pelunasan", "2026-08-20", 22000, "E-Wallet GoPay", 17, 2], [18, "Pelunasan", "2026-08-21", 25000, "Transfer BRI", 18, 3], [19, "Pelunasan", "2026-08-22", 10000, "QRIS", 19, 1], [20, "Pelunasan", "2026-08-23", 20000, "Transfer BCA", 20, 2], [21, "Pelunasan", "2026-08-24", 15000, "Transfer Mandiri", 21, 3], [22, "Pelunasan", "2026-08-25", 25000, "E-Wallet Dana", 22, 1], [23, "Pelunasan", "2026-08-26", 25000, "E-Wallet GoPay", 23, 2], [24, "Pelunasan", "2026-08-27", 18000, "Transfer BRI", 24, 3], [25, "Pelunasan", "2026-08-29", 25000, "QRIS", 25, 1], [26, "Pelunasan", "2026-08-30", 25000, "Transfer BCA", 26, 2], [27, "Pelunasan", "2026-08-31", 35000, "Transfer Mandiri", 27, 3], [28, "Pelunasan", "2026-09-03", 35000, "E-Wallet Dana", 28, 1], [29, "Pelunasan", "2026-09-04", 15000, "E-Wallet GoPay", 29, 2], [30, "Pelunasan", "2026-09-05", 10000, "Transfer BRI", 30, 3], [31, "Pelunasan", "2026-09-06", 40000, "QRIS", 31, 1], [32, "Pelunasan", "2026-09-07", 45000, "Transfer BCA", 32, 2], [33, "Pelunasan", "2026-09-08", 12000, "Transfer Mandiri", 33, 3], [34, "Pelunasan", "2026-09-09", 15000, "E-Wallet Dana", 34, 1], [35, "Pelunasan", "2026-09-10", 20000, "E-Wallet GoPay", 35, 2], [36, "Pelunasan", "2026-09-12", 15000, "Transfer BRI", 36, 3], [37, "Pelunasan", "2026-09-13", 15000, "QRIS", 37, 1], [38, "Pelunasan", "2026-09-14", 25000, "Transfer BCA", 38, 2], [39, "Pelunasan", "2026-09-15", 15000, "Transfer Mandiri", 39, 3], [40, "Pelunasan", "2026-09-16", 15000, "E-Wallet Dana", 40, 1], [41, "Pelunasan", "2026-09-17", 25000, "E-Wallet GoPay", 41, 2], [42, "Pelunasan", "2026-09-18", 15000, "Transfer BRI", 42, 3], [43, "Pelunasan", "2026-09-19", 12000, "QRIS", 43, 1], [44, "Pelunasan", "2026-09-20", 15000, "Transfer BCA", 44, 2], [45, "Pelunasan", "2026-09-22", 18000, "Transfer Mandiri", 45, 3], [46, "Pelunasan", "2026-09-23", 10000, "E-Wallet Dana", 46, 1], [47, "Pelunasan", "2026-09-24", 30000, "E-Wallet GoPay", 47, 2], [48, "Pelunasan", "2026-09-25", 15000, "Transfer BRI", 48, 3], [49, "Pelunasan", "2026-09-26", 15000, "QRIS", 49, 1], [50, "Pelunasan", "2026-09-27", 15000, "Transfer BCA", 50, 2], [51, "DP Transfer", "2026-10-01", 45000, "Transfer Mandiri", 51, 3], [52, "DP Transfer", "2026-10-02", 65000, "E-Wallet Dana", 52, 1], [53, "DP Transfer", "2026-10-03", 75000, "E-Wallet GoPay", 53, 2], [54, "DP Transfer", "2026-10-04", 95000, "Transfer BRI", 54, 3], [55, "DP Transfer", "2026-10-05", 60000, "QRIS", 55, 1], [56, "DP Transfer", "2026-10-06", 20000, "Transfer BCA", 56, 2], [57, "DP Transfer", "2026-10-07", 25000, "Transfer Mandiri", 57, 3], [58, "DP Transfer", "2026-10-08", 10000, "E-Wallet Dana", 58, 1], [59, "DP Transfer", "2026-10-09", 30000, "E-Wallet GoPay", 59, 2], [60, "DP Transfer", "2026-10-10", 8000, "Transfer BRI", 60, 3], [61, "DP Transfer", "2026-10-12", 45000, "QRIS", 61, 1], [62, "DP Transfer", "2026-10-13", 40000, "Transfer BCA", 62, 2], [63, "DP Transfer", "2026-10-14", 70000, "Transfer Mandiri", 63, 3], [64, "DP Transfer", "2026-10-15", 20000, "E-Wallet Dana", 64, 1], [65, "DP Transfer", "2026-10-16", 20000, "E-Wallet GoPay", 65, 2], [66, "DP Transfer", "2026-10-17", 18000, "Transfer BRI", 66, 3], [67, "DP Transfer", "2026-10-18", 22000, "QRIS", 67, 1], [68, "DP Transfer", "2026-10-19", 25000, "Transfer BCA", 68, 2], [69, "DP Transfer", "2026-10-20", 10000, "Transfer Mandiri", 69, 3], [70, "DP Transfer", "2026-10-22", 20000, "E-Wallet Dana", 70, 1], [71, "DP Transfer", "2026-10-23", 15000, "E-Wallet GoPay", 71, 2], [72, "DP Transfer", "2026-10-24", 25000, "Transfer BRI", 72, 3], [73, "DP Transfer", "2026-10-25", 25000, "QRIS", 73, 1], [74, "DP Transfer", "2026-10-26", 18000, "Transfer BCA", 74, 2], [75, "DP Transfer", "2026-10-27", 25000, "Transfer Mandiri", 75, 3], [76, "Pelunasan", "2026-11-03", 25000, "E-Wallet Dana", 76, 1], [77, "Pelunasan", "2026-11-04", 35000, "E-Wallet GoPay", 77, 2], [78, "Pelunasan", "2026-11-05", 35000, "Transfer BRI", 78, 3], [79, "Pelunasan", "2026-11-06", 15000, "QRIS", 79, 1], [80, "Pelunasan", "2026-11-07", 10000, "Transfer BCA", 80, 2], [81, "Pelunasan", "2026-11-09", 40000, "Transfer Mandiri", 81, 3], [82, "Pelunasan", "2026-11-10", 45000, "E-Wallet Dana", 82, 1], [83, "Pelunasan", "2026-11-11", 12000, "E-Wallet GoPay", 83, 2], [84, "Pelunasan", "2026-11-12", 15000, "Transfer BRI", 84, 3], [85, "Pelunasan", "2026-11-14", 20000, "QRIS", 85, 1], [86, "Pelunasan", "2026-11-16", 15000, "Transfer BCA", 86, 2], [87, "Pelunasan", "2026-11-17", 15000, "Transfer Mandiri", 87, 3], [88, "Pelunasan", "2026-11-19", 25000, "E-Wallet Dana", 88, 1], [89, "Pelunasan", "2026-11-21", 15000, "E-Wallet GoPay", 89, 2], [90, "Pelunasan", "2026-11-23", 15000, "Transfer BRI", 90, 3], [91, "Pelunasan", "2026-11-23", 25000, "QRIS", 91, 1], [92, "Pelunasan", "2026-11-25", 15000, "Transfer BCA", 92, 2], [93, "Pelunasan", "2026-11-26", 12000, "Transfer Mandiri", 93, 3], [94, "Pelunasan", "2026-11-27", 15000, "E-Wallet Dana", 94, 1], [95, "Pelunasan", "2026-11-28", 18000, "E-Wallet GoPay", 95, 2], [96, "Pelunasan", "2026-11-29", 10000, "Transfer BRI", 96, 3], [97, "Pelunasan", "2026-11-30", 30000, "QRIS", 97, 1], [98, "Pelunasan", "2026-12-01", 15000, "Transfer BCA", 98, 2], [99, "DP Transfer", "2026-12-01", 15000, "Transfer Mandiri", 99, 3], [100, "DP Transfer", "2026-12-01", 15000, "E-Wallet Dana", 100, 1]]}, "PEMBAYARAN_TUNAI": {"columns": ["ID_PEMBAYARAN_TUNAI", "JENIS_TRANSAKSI", "JUMLAH_PEMBAYARAN", "TANGGAL_BAYAR", "PENYEWAAN_ID_PENYEWAAN", "USER_ID_USER"], "visible": ["ID_PEMBAYARAN_TUNAI", "JENIS_TRANSAKSI", "JUMLAH_PEMBAYARAN", "TANGGAL_BAYAR", "PENYEWAAN_ID_PENYEWAAN", "USER_ID_USER"], "rows": [[1, "DP", 45000, "2026-08-01", 1, 1], [2, "DP", 65000, "2026-08-02", 2, 2], [3, "DP", 35000, "2026-08-03", 3, 3], [4, "DP", 95000, "2026-08-04", 4, 1], [5, "DP", 30000, "2026-08-05", 5, 2], [6, "DP", 20000, "2026-08-06", 6, 3], [7, "DP", 25000, "2026-08-07", 7, 1], [8, "DP", 10000, "2026-08-08", 8, 2], [9, "DP", 30000, "2026-08-09", 9, 3], [10, "DP", 8000, "2026-08-10", 10, 1], [11, "DP", 45000, "2026-08-11", 11, 2], [12, "DP", 40000, "2026-08-12", 12, 3], [13, "DP", 70000, "2026-08-14", 13, 1], [14, "DP", 20000, "2026-08-15", 14, 2], [15, "DP", 20000, "2026-08-16", 15, 3], [16, "DP", 18000, "2026-08-17", 16, 1], [17, "DP", 22000, "2026-08-18", 17, 2], [18, "DP", 25000, "2026-08-19", 18, 3], [19, "DP", 10000, "2026-08-20", 19, 1], [20, "DP", 20000, "2026-08-21", 20, 2], [21, "DP", 15000, "2026-08-22", 21, 3], [22, "DP", 25000, "2026-08-23", 22, 1], [23, "DP", 25000, "2026-08-24", 23, 2], [24, "DP", 18000, "2026-08-25", 24, 3], [25, "DP", 25000, "2026-08-27", 25, 1], [26, "DP", 25000, "2026-08-28", 26, 2], [27, "DP", 35000, "2026-08-29", 27, 3], [28, "DP", 35000, "2026-09-01", 28, 1], [29, "DP", 15000, "2026-09-02", 29, 2], [30, "DP", 10000, "2026-09-03", 30, 3], [31, "DP", 40000, "2026-09-04", 31, 1], [32, "DP", 45000, "2026-09-05", 32, 2], [33, "DP", 12000, "2026-09-06", 33, 3], [34, "DP", 15000, "2026-09-07", 34, 1], [35, "DP", 20000, "2026-09-08", 35, 2], [36, "DP", 15000, "2026-09-10", 36, 3], [37, "DP", 15000, "2026-09-11", 37, 1], [38, "DP", 25000, "2026-09-12", 38, 2], [39, "DP", 15000, "2026-09-13", 39, 3], [40, "DP", 15000, "2026-09-14", 40, 1], [41, "DP", 25000, "2026-09-15", 41, 2], [42, "DP", 15000, "2026-09-16", 42, 3], [43, "DP", 12000, "2026-09-17", 43, 1], [44, "DP", 15000, "2026-09-18", 44, 2], [45, "DP", 18000, "2026-09-20", 45, 3], [46, "DP", 10000, "2026-09-21", 46, 1], [47, "DP", 30000, "2026-09-22", 47, 2], [48, "DP", 15000, "2026-09-23", 48, 3], [49, "DP", 15000, "2026-09-24", 49, 1], [50, "DP", 15000, "2026-09-25", 50, 2], [51, "Pelunasan Tunai", 45000, "2026-10-03", 51, 3], [52, "Pelunasan Tunai", 65000, "2026-10-04", 52, 1], [53, "Pelunasan Tunai", 75000, "2026-10-05", 53, 2], [54, "Pelunasan Tunai", 95000, "2026-10-06", 54, 3], [55, "Pelunasan Tunai", 60000, "2026-10-07", 55, 1], [56, "Pelunasan Tunai", 20000, "2026-10-08", 56, 2], [57, "Pelunasan Tunai", 25000, "2026-10-09", 57, 3], [58, "Pelunasan Tunai", 10000, "2026-10-10", 58, 1], [59, "Pelunasan Tunai", 30000, "2026-10-11", 59, 2], [60, "Pelunasan Tunai", 8000, "2026-10-12", 60, 3], [61, "Pelunasan Tunai", 45000, "2026-10-14", 61, 1], [62, "Pelunasan Tunai", 40000, "2026-10-15", 62, 2], [63, "Pelunasan Tunai", 70000, "2026-10-16", 63, 3], [64, "Pelunasan Tunai", 20000, "2026-10-17", 64, 1], [65, "Pelunasan Tunai", 20000, "2026-10-18", 65, 2], [66, "Pelunasan Tunai", 18000, "2026-10-19", 66, 3], [67, "Pelunasan Tunai", 22000, "2026-10-20", 67, 1], [68, "Pelunasan Tunai", 25000, "2026-10-21", 68, 2], [69, "Pelunasan Tunai", 10000, "2026-10-22", 69, 3], [70, "Pelunasan Tunai", 20000, "2026-10-24", 70, 1], [71, "Pelunasan Tunai", 15000, "2026-10-25", 71, 2], [72, "Pelunasan Tunai", 25000, "2026-10-26", 72, 3], [73, "Pelunasan Tunai", 25000, "2026-10-27", 73, 1], [74, "Pelunasan Tunai", 18000, "2026-10-28", 74, 2], [75, "Pelunasan Tunai", 25000, "2026-10-29", 75, 3], [76, "DP", 25000, "2026-11-01", 76, 1], [77, "DP", 35000, "2026-11-02", 77, 2], [78, "DP", 35000, "2026-11-03", 78, 3], [79, "DP", 15000, "2026-11-04", 79, 1], [80, "DP", 10000, "2026-11-05", 80, 2], [81, "DP", 40000, "2026-11-07", 81, 3], [82, "DP", 45000, "2026-11-08", 82, 1], [83, "DP", 12000, "2026-11-09", 83, 2], [84, "DP", 15000, "2026-11-10", 84, 3], [85, "DP", 20000, "2026-11-12", 85, 1], [86, "DP", 15000, "2026-11-14", 86, 2], [87, "DP", 15000, "2026-11-15", 87, 3], [88, "DP", 25000, "2026-11-17", 88, 1], [89, "DP", 15000, "2026-11-19", 89, 2], [90, "DP", 15000, "2026-11-21", 90, 3], [91, "DP", 25000, "2026-11-23", 91, 1], [92, "DP", 15000, "2026-11-25", 92, 2], [93, "DP", 12000, "2026-11-26", 93, 3], [94, "DP", 15000, "2026-11-27", 94, 1], [95, "DP", 18000, "2026-11-28", 95, 2], [96, "DP", 10000, "2026-11-29", 96, 3], [97, "DP", 30000, "2026-11-30", 97, 1], [98, "DP", 15000, "2026-12-01", 98, 2], [99, "DP", 15000, "2026-12-01", 99, 3], [100, "DP", 15000, "2026-12-01", 100, 1]]}, "PENYEWAAN": {"columns": ["ID_PENYEWAAN", "TANGGAL_SEWA", "STATUS_PENYEWAAN", "TOTAL_BIAYA", "TANGGAL_RENCANA_KEMBALI", "TANGGAL_KEMBALI", "USER_ID_USER"], "visible": ["ID_PENYEWAAN", "TANGGAL_SEWA", "STATUS_PENYEWAAN", "TOTAL_BIAYA", "TANGGAL_RENCANA_KEMBALI", "TANGGAL_KEMBALI", "USER_ID_USER"], "rows": [[1, "2026-08-01", "Selesai", 90000, "2026-08-03", "2026-08-03", 4], [2, "2026-08-02", "Selesai", 130000, "2026-08-04", "2026-08-04", 5], [3, "2026-08-03", "Selesai", 75000, "2026-08-04", "2026-08-04", 6], [4, "2026-08-04", "Selesai", 190000, "2026-08-06", "2026-08-06", 7], [5, "2026-08-05", "Selesai", 60000, "2026-08-06", "2026-08-06", 8], [6, "2026-08-06", "Selesai", 40000, "2026-08-08", "2026-08-08", 9], [7, "2026-08-07", "Selesai", 50000, "2026-08-09", "2026-08-09", 10], [8, "2026-08-08", "Selesai", 20000, "2026-08-10", "2026-08-10", 11], [9, "2026-08-09", "Selesai", 60000, "2026-08-11", "2026-08-11", 12], [10, "2026-08-10", "Selesai", 16000, "2026-08-12", "2026-08-12", 13], [11, "2026-08-11", "Selesai", 90000, "2026-08-13", "2026-08-13", 14], [12, "2026-08-12", "Selesai", 80000, "2026-08-14", "2026-08-14", 15], [13, "2026-08-14", "Selesai", 140000, "2026-08-16", "2026-08-16", 4], [14, "2026-08-15", "Selesai", 40000, "2026-08-17", "2026-08-17", 5], [15, "2026-08-16", "Selesai", 40000, "2026-08-18", "2026-08-18", 6], [16, "2026-08-17", "Selesai", 36000, "2026-08-19", "2026-08-19", 7], [17, "2026-08-18", "Selesai", 44000, "2026-08-20", "2026-08-20", 8], [18, "2026-08-19", "Selesai", 50000, "2026-08-21", "2026-08-21", 9], [19, "2026-08-20", "Selesai", 20000, "2026-08-22", "2026-08-22", 10], [20, "2026-08-21", "Selesai", 40000, "2026-08-23", "2026-08-23", 11], [21, "2026-08-22", "Selesai", 30000, "2026-08-24", "2026-08-24", 12], [22, "2026-08-23", "Selesai", 50000, "2026-08-25", "2026-08-25", 13], [23, "2026-08-24", "Selesai", 50000, "2026-08-26", "2026-08-26", 14], [24, "2026-08-25", "Selesai", 36000, "2026-08-27", "2026-08-27", 15], [25, "2026-08-27", "Selesai", 50000, "2026-08-29", "2026-08-29", 4], [26, "2026-08-28", "Selesai", 50000, "2026-08-30", "2026-08-30", 5], [27, "2026-08-29", "Selesai", 70000, "2026-08-31", "2026-08-31", 6], [28, "2026-09-01", "Selesai", 70000, "2026-09-03", "2026-09-03", 7], [29, "2026-09-02", "Selesai", 30000, "2026-09-04", "2026-09-04", 8], [30, "2026-09-03", "Selesai", 20000, "2026-09-05", "2026-09-05", 9], [31, "2026-09-04", "Selesai", 80000, "2026-09-06", "2026-09-06", 10], [32, "2026-09-05", "Selesai", 90000, "2026-09-07", "2026-09-07", 11], [33, "2026-09-06", "Selesai", 24000, "2026-09-08", "2026-09-08", 12], [34, "2026-09-07", "Selesai", 30000, "2026-09-09", "2026-09-09", 13], [35, "2026-09-08", "Selesai", 40000, "2026-09-10", "2026-09-10", 14], [36, "2026-09-10", "Selesai", 30000, "2026-09-12", "2026-09-12", 15], [37, "2026-09-11", "Selesai", 30000, "2026-09-13", "2026-09-13", 4], [38, "2026-09-12", "Selesai", 50000, "2026-09-14", "2026-09-14", 5], [39, "2026-09-13", "Selesai", 30000, "2026-09-15", "2026-09-15", 6], [40, "2026-09-14", "Selesai", 30000, "2026-09-16", "2026-09-16", 7], [41, "2026-09-15", "Selesai", 50000, "2026-09-17", "2026-09-17", 8], [42, "2026-09-16", "Selesai", 30000, "2026-09-18", "2026-09-18", 9], [43, "2026-09-17", "Selesai", 24000, "2026-09-19", "2026-09-19", 10], [44, "2026-09-18", "Selesai", 30000, "2026-09-20", "2026-09-20", 11], [45, "2026-09-20", "Selesai", 36000, "2026-09-22", "2026-09-22", 12], [46, "2026-09-21", "Selesai", 20000, "2026-09-23", "2026-09-23", 13], [47, "2026-09-22", "Selesai", 60000, "2026-09-24", "2026-09-24", 14], [48, "2026-09-23", "Selesai", 30000, "2026-09-25", "2026-09-25", 15], [49, "2026-09-24", "Selesai", 30000, "2026-09-26", "2026-09-26", 4], [50, "2026-09-25", "Selesai", 30000, "2026-09-27", "2026-09-27", 5], [51, "2026-10-01", "Selesai", 90000, "2026-10-03", "2026-10-03", 6], [52, "2026-10-02", "Selesai", 130000, "2026-10-04", "2026-10-04", 7], [53, "2026-10-03", "Selesai", 150000, "2026-10-05", "2026-10-05", 8], [54, "2026-10-04", "Selesai", 190000, "2026-10-06", "2026-10-06", 9], [55, "2026-10-05", "Selesai", 120000, "2026-10-07", "2026-10-07", 10], [56, "2026-10-06", "Selesai", 40000, "2026-10-08", "2026-10-08", 11], [57, "2026-10-07", "Selesai", 50000, "2026-10-09", "2026-10-09", 12], [58, "2026-10-08", "Selesai", 20000, "2026-10-10", "2026-10-10", 13], [59, "2026-10-09", "Selesai", 60000, "2026-10-11", "2026-10-11", 14], [60, "2026-10-10", "Selesai", 16000, "2026-10-12", "2026-10-12", 15], [61, "2026-10-12", "Selesai", 90000, "2026-10-14", "2026-10-14", 4], [62, "2026-10-13", "Selesai", 80000, "2026-10-15", "2026-10-15", 5], [63, "2026-10-14", "Selesai", 140000, "2026-10-16", "2026-10-16", 6], [64, "2026-10-15", "Selesai", 40000, "2026-10-17", "2026-10-17", 7], [65, "2026-10-16", "Selesai", 40000, "2026-10-18", "2026-10-18", 8], [66, "2026-10-17", "Selesai", 36000, "2026-10-19", "2026-10-19", 9], [67, "2026-10-18", "Selesai", 44000, "2026-10-20", "2026-10-20", 10], [68, "2026-10-19", "Selesai", 50000, "2026-10-21", "2026-10-21", 11], [69, "2026-10-20", "Selesai", 20000, "2026-10-22", "2026-10-22", 12], [70, "2026-10-22", "Selesai", 40000, "2026-10-24", "2026-10-24", 13], [71, "2026-10-23", "Selesai", 30000, "2026-10-25", "2026-10-25", 14], [72, "2026-10-24", "Selesai", 50000, "2026-10-26", "2026-10-26", 15], [73, "2026-10-25", "Selesai", 50000, "2026-10-27", "2026-10-27", 4], [74, "2026-10-26", "Selesai", 36000, "2026-10-28", "2026-10-28", 5], [75, "2026-10-27", "Selesai", 50000, "2026-10-29", "2026-10-29", 6], [76, "2026-11-01", "Selesai", 50000, "2026-11-03", "2026-11-03", 7], [77, "2026-11-02", "Selesai", 70000, "2026-11-04", "2026-11-04", 8], [78, "2026-11-03", "Selesai", 70000, "2026-11-05", "2026-11-05", 9], [79, "2026-11-04", "Selesai", 30000, "2026-11-06", "2026-11-06", 10], [80, "2026-11-05", "Selesai", 20000, "2026-11-07", "2026-11-07", 11], [81, "2026-11-07", "Selesai", 80000, "2026-11-09", "2026-11-09", 12], [82, "2026-11-08", "Selesai", 90000, "2026-11-10", "2026-11-10", 13], [83, "2026-11-09", "Selesai", 24000, "2026-11-11", "2026-11-11", 14], [84, "2026-11-10", "Selesai", 30000, "2026-11-12", "2026-11-12", 15], [85, "2026-11-12", "Selesai", 40000, "2026-11-14", "2026-11-14", 4], [86, "2026-11-14", "Selesai", 30000, "2026-11-16", "2026-11-16", 5], [87, "2026-11-15", "Selesai", 30000, "2026-11-17", "2026-11-17", 6], [88, "2026-11-17", "Selesai", 50000, "2026-11-19", "2026-11-19", 7], [89, "2026-11-19", "Selesai", 30000, "2026-11-21", "2026-11-21", 8], [90, "2026-11-21", "Selesai", 30000, "2026-11-23", "2026-11-23", 9], [91, "2026-11-23", "Sedang Disewa", 50000, "2026-12-03", null, 10], [92, "2026-11-25", "Sedang Disewa", 30000, "2026-12-03", null, 11], [93, "2026-11-26", "Sedang Disewa", 24000, "2026-12-04", null, 12], [94, "2026-11-27", "Sedang Disewa", 30000, "2026-12-04", null, 13], [95, "2026-11-28", "Sedang Disewa", 36000, "2026-12-05", null, 14], [96, "2026-11-29", "Sedang Disewa", 20000, "2026-12-05", null, 15], [97, "2026-11-30", "Sedang Disewa", 60000, "2026-12-06", null, 4], [98, "2026-12-01", "Sedang Disewa", 30000, "2026-12-06", null, 5], [99, "2026-12-01", "Dipesan", 30000, "2026-12-07", null, 6], [100, "2026-12-01", "Dipesan", 30000, "2026-12-08", null, 7]]}, "USER": {"columns": ["ID_USER", "NAMA_LENGKAP", "EMAIL", "NO_HP", "ALAMAT", "ROLE", "PASSWORD"], "visible": ["ID_USER", "NAMA_LENGKAP", "ROLE"], "rows": [[1, "Raka Pratama Wijaya", "admin"], [2, "Nadia Safitri Putri", "admin"], [3, "Dimas Bagus Saputra", "admin"], [4, "Aulia Rahman Hakim", "customer"], [5, "Siti Nurhaliza Putri", "customer"], [6, "Fajar Siddiq Alamsyah", "customer"], [7, "Anisa Rahmawati Dewi", "customer"], [8, "Gilang Ramadhan Putra", "customer"], [9, "Tari Lestari Handayani", "customer"], [10, "Hendra Kusuma Negara", "customer"], [11, "Melisa Oktaviani", "customer"], [12, "Yoga Pratama Nugraha", "customer"], [13, "Dina Marlina Sari", "customer"], [14, "Rizky Febrian Santoso", "customer"], [15, "Putri Ayu Wulandari", "customer"]]}};
+const cases = [
+  {
+    group:'Studi Kasus Utama',
+    tag:'Studi Kasus 1 · Modul 5 & 6',
+    title:'Harga sewa di atas rata-rata',
+    task:'Tampilkan nama alat, nama kategori, dan harga sewa untuk alat yang masih tersedia dan memiliki harga sewa di atas rata-rata seluruh alat. Urutkan dari harga tertinggi.',
+    hint:'Hubungkan ALAT dan KATEGORI dengan INNER JOIN. Gunakan subquery AVG pada WHERE.',
+    table:'ALAT',
+    expectedCols:['Nama Alat','Nama Kategori','Harga Sewa'],
+    order:{col:2,dir:'DESC',label:'harga sewa'},
+    solution:`SELECT a.NAMA_ALAT, k.NAMA_KATEGORI, a.HARGA_SEWA FROM ALAT a INNER JOIN KATEGORI k ON a.KATEGORI_ID_KATEGORI = k.ID_KATEGORI WHERE a.STOK_TERSEDIA > 0 AND a.HARGA_SEWA > (SELECT AVG(HARGA_SEWA) FROM ALAT) ORDER BY a.HARGA_SEWA DESC`
+  },
+  {
+    group:'Studi Kasus Utama',
+    tag:'Studi Kasus 2 · Modul 5',
+    title:'Aktivitas penyewa',
+    task:'Tampilkan ID penyewa, nama lengkap, jumlah transaksi, dan rata-rata total biaya untuk setiap penyewa yang memiliki minimal dua transaksi. Urutkan dari jumlah transaksi terbanyak.',
+    hint:'Hubungkan PENYEWAAN dengan "USER". Gunakan COUNT, AVG, GROUP BY dan HAVING. Kelompokkan berdasarkan ID dan nama.',
+    table:'PENYEWAAN',
+    expectedCols:['ID Penyewa','Nama Lengkap','Jumlah Transaksi','Rata-rata Total Biaya'],
+    order:{col:2,dir:'DESC',label:'jumlah transaksi'},
+    solution:`SELECT u.ID_USER, u.NAMA_LENGKAP, COUNT(p.ID_PENYEWAAN) AS JUMLAH_TRANSAKSI, ROUND(AVG(p.TOTAL_BIAYA), 2) AS RATA_RATA_BIAYA FROM PENYEWAAN p INNER JOIN "USER" u ON p.USER_ID_USER = u.ID_USER GROUP BY u.ID_USER, u.NAMA_LENGKAP HAVING COUNT(p.ID_PENYEWAAN) >= 2 ORDER BY JUMLAH_TRANSAKSI DESC`
+  },
+  {
+    group:'Studi Kasus Utama',
+    tag:'Studi Kasus 3 · Modul 4 & 5',
+    title:'Pengembalian terlambat',
+    task:'Tampilkan ID penyewaan, nama lengkap penyewa, tanggal rencana kembali, dan total biaya untuk penyewaan yang barangnya belum dikembalikan dan sudah melewati tanggal hari ini. Urutkan dari tanggal rencana kembali paling awal.',
+    hint:'Hubungkan PENYEWAAN dengan "USER" menggunakan INNER JOIN. Cek belum dikembalikan dengan TANGGAL_KEMBALI IS NULL dan sudah lewat hari ini dengan TANGGAL_RENCANA_KEMBALI < TRUNC(SYSDATE).',
+    table:'PENYEWAAN',
+    expectedCols:['ID Penyewaan','Nama Penyewa','Tanggal Rencana Kembali','Total Biaya'],
+    order:{col:2,dir:'ASC',label:'tanggal rencana kembali'},
+    solution:`SELECT p.ID_PENYEWAAN, u.NAMA_LENGKAP, p.TANGGAL_RENCANA_KEMBALI, p.TOTAL_BIAYA FROM PENYEWAAN p INNER JOIN "USER" u ON p.USER_ID_USER = u.ID_USER WHERE p.TANGGAL_KEMBALI IS NULL AND p.TANGGAL_RENCANA_KEMBALI < TRUNC(SYSDATE) ORDER BY p.TANGGAL_RENCANA_KEMBALI ASC`
+  },
+  {
+    group:'Modul 4 · DML & Operator Logika',
+    tag:'Modul 4 · Seleksi & ORDER BY',
+    title:'Alat kondisi Sangat Baik',
+    task:'Tampilkan nama alat, merk, dan harga sewa untuk semua alat yang memiliki kondisi \'Sangat Baik\'. Urutkan dari harga sewa tertinggi.',
+    hint:'Gunakan SELECT, WHERE KONDISI = \'Sangat Baik\', dan ORDER BY HARGA_SEWA DESC.',
+    table:'ALAT',
+    expectedCols:['Nama Alat','Merk','Harga Sewa'],
+    order:{col:2,dir:'DESC',label:'harga sewa'},
+    solution:`SELECT NAMA_ALAT, MERK, HARGA_SEWA FROM ALAT WHERE KONDISI = 'Sangat Baik' ORDER BY HARGA_SEWA DESC`
+  },
+  {
+    group:'Modul 4 · DML & Operator Logika',
+    tag:'Modul 4 · BETWEEN & AND',
+    title:'Alat harga menengah & stok banyak',
+    task:'Tampilkan ID alat, nama alat, harga sewa, dan stok tersedia untuk alat dengan harga sewa antara 20000 sampai 50000 serta stok tersedia minimal 10 unit. Urutkan berdasarkan ID alat menaik.',
+    hint:'Gunakan operator BETWEEN 20000 AND 50000 yang digabung dengan AND STOK_TERSEDIA >= 10.',
+    table:'ALAT',
+    expectedCols:['ID Alat','Nama Alat','Harga Sewa','Stok Tersedia'],
+    order:{col:0,dir:'ASC',label:'ID alat'},
+    solution:`SELECT ID_ALAT, NAMA_ALAT, HARGA_SEWA, STOK_TERSEDIA FROM ALAT WHERE HARGA_SEWA BETWEEN 20000 AND 50000 AND STOK_TERSEDIA >= 10 ORDER BY ID_ALAT ASC`
+  },
+  {
+    group:'Modul 4 · DML & Operator Logika',
+    tag:'Modul 4 · Pencarian Pola (LIKE)',
+    title:'Pencarian alat jenis Tenda',
+    task:'Tampilkan ID alat, nama alat, merk, dan harga sewa untuk semua alat yang namanya mengandung kata \'Tenda\'. Urutkan dari harga sewa termurah.',
+    hint:'Gunakan operator LIKE \'%Tenda%\' pada kolom NAMA_ALAT dan ORDER BY HARGA_SEWA ASC.',
+    table:'ALAT',
+    expectedCols:['ID Alat','Nama Alat','Merk','Harga Sewa'],
+    order:{col:3,dir:'ASC',label:'harga sewa'},
+    solution:`SELECT ID_ALAT, NAMA_ALAT, MERK, HARGA_SEWA FROM ALAT WHERE NAMA_ALAT LIKE '%Tenda%' ORDER BY HARGA_SEWA ASC`
+  },
+  {
+    group:'Modul 4 · DML & Operator Logika',
+    tag:'Modul 4 · Operator IN & Logika',
+    title:'Alat merk populer stok tersedia > 10',
+    task:'Tampilkan nama alat, merk, dan stok tersedia untuk alat dengan merk \'Eiger\', \'Consina\', atau \'Naturehike\' yang memiliki stok tersedia lebih dari 10. Urutkan berdasarkan nama alat (A-Z).',
+    hint:'Gunakan MERK IN (\'Eiger\', \'Consina\', \'Naturehike\') dan STOK_TERSEDIA > 10.',
+    table:'ALAT',
+    expectedCols:['Nama Alat','Merk','Stok Tersedia'],
+    order:{col:0,dir:'ASC',label:'nama alat'},
+    solution:`SELECT NAMA_ALAT, MERK, STOK_TERSEDIA FROM ALAT WHERE MERK IN ('Eiger', 'Consina', 'Naturehike') AND STOK_TERSEDIA > 10 ORDER BY NAMA_ALAT ASC`
+  },
+  {
+    group:'Modul 4 · DML & Operator Logika',
+    tag:'Modul 4 · IS NULL',
+    title:'Jaminan yang masih ditahan',
+    task:'Tampilkan ID jaminan, jenis jaminan, dan tanggal diterima untuk jaminan yang tanggal dikembalikannya masih kosong (NULL) dan berstatus \'Ditahan\'. Urutkan berdasarkan ID jaminan menaik.',
+    hint:'Gunakan TANGGAL_DIKEMBALIKAN IS NULL AND STATUS_JAMINAN = \'Ditahan\'.',
+    table:'JAMINAN',
+    expectedCols:['ID Jaminan','Jenis Jaminan','Tanggal Diterima'],
+    order:{col:0,dir:'ASC',label:'ID jaminan'},
+    solution:`SELECT ID_JAMINAN, JENIS_JAMINAN, TANGGAL_DITERIMA FROM JAMINAN WHERE TANGGAL_DIKEMBALIKAN IS NULL AND STATUS_JAMINAN = 'Ditahan' ORDER BY ID_JAMINAN ASC`
+  },
+  {
+    group:'Modul 5 · JOIN, Agregasi & Fungsi Skalar',
+    tag:'Modul 5 · INNER JOIN & IN',
+    title:'Alat kategori Tenda & Carrier',
+    task:'Tampilkan nama alat, nama kategori, dan harga sewa untuk alat yang termasuk kategori \'Tenda Camping\' atau \'Carrier dan Tas Gunung\'. Urutkan dari harga sewa tertinggi.',
+    hint:'Hubungkan ALAT dengan KATEGORI menggunakan INNER JOIN, lalu filter NAMA_KATEGORI dengan IN.',
+    table:'ALAT',
+    expectedCols:['Nama Alat','Nama Kategori','Harga Sewa'],
+    order:{col:2,dir:'DESC',label:'harga sewa'},
+    solution:`SELECT a.NAMA_ALAT, k.NAMA_KATEGORI, a.HARGA_SEWA FROM ALAT a INNER JOIN KATEGORI k ON a.KATEGORI_ID_KATEGORI = k.ID_KATEGORI WHERE k.NAMA_KATEGORI IN ('Tenda Camping', 'Carrier dan Tas Gunung') ORDER BY a.HARGA_SEWA DESC`
+  },
+  {
+    group:'Modul 5 · JOIN, Agregasi & Fungsi Skalar',
+    tag:'Modul 5 · Multi-Table JOIN (3 Tabel)',
+    title:'Detail alat yang sedang disewa',
+    task:'Tampilkan ID penyewaan, nama alat, jumlah sewa, dan sub total untuk transaksi yang berstatus \'Sedang Disewa\'. Urutkan berdasarkan ID penyewaan menaik.',
+    hint:'Hubungkan PENYEWAAN, DETAIL_PENYEWAAN, dan ALAT menggunakan dua INNER JOIN.',
+    table:'DETAIL_PENYEWAAN',
+    expectedCols:['ID Penyewaan','Nama Alat','Jumlah','Sub Total'],
+    order:{col:0,dir:'ASC',label:'ID penyewaan'},
+    solution:`SELECT p.ID_PENYEWAAN, a.NAMA_ALAT, d.JUMLAH, d.SUB_TOTAL FROM PENYEWAAN p INNER JOIN DETAIL_PENYEWAAN d ON p.ID_PENYEWAAN = d.PENYEWAAN_ID_PENYEWAAN INNER JOIN ALAT a ON d.ALAT_ID_ALAT = a.ID_ALAT WHERE p.STATUS_PENYEWAAN = 'Sedang Disewa' ORDER BY p.ID_PENYEWAAN ASC`
+  },
+  {
+    group:'Modul 5 · JOIN, Agregasi & Fungsi Skalar',
+    tag:'Modul 5 · LEFT JOIN & GROUP BY',
+    title:'Statistik alat per kategori',
+    task:'Tampilkan nama kategori, jumlah jenis alat, dan rata-rata harga sewa (dibulatkan 0 desimal) untuk setiap kategori. Urutkan dari rata-rata harga sewa tertinggi.',
+    hint:'Gunakan LEFT JOIN KATEGORI ke ALAT, COUNT(a.ID_ALAT), ROUND(AVG(a.HARGA_SEWA), 0), dan GROUP BY k.NAMA_KATEGORI.',
+    table:'KATEGORI',
+    expectedCols:['Nama Kategori','Jumlah Alat','Rata-rata Harga'],
+    order:{col:2,dir:'DESC',label:'rata-rata harga'},
+    solution:`SELECT k.NAMA_KATEGORI, COUNT(a.ID_ALAT) AS JUMLAH_ALAT, ROUND(AVG(a.HARGA_SEWA), 0) AS RATA_HARGA FROM KATEGORI k LEFT JOIN ALAT a ON k.ID_KATEGORI = a.KATEGORI_ID_KATEGORI GROUP BY k.NAMA_KATEGORI ORDER BY RATA_HARGA DESC`
+  },
+  {
+    group:'Modul 5 · JOIN, Agregasi & Fungsi Skalar',
+    tag:'Modul 5 · SUM, GROUP BY & HAVING',
+    title:'Total pembayaran non-tunai per metode',
+    task:'Tampilkan metode pembayaran, jumlah transaksi, dan total nominal pembayaran dari tabel PEMBAYARAN_NON_TUNAI khusus untuk metode yang total pembayarannya minimal 300000. Urutkan dari total pembayaran tertinggi.',
+    hint:'Gunakan COUNT(*), SUM(JUMLAH_PEMBAYARAN), GROUP BY METODE_PEMBAYARAN, dan HAVING SUM(JUMLAH_PEMBAYARAN) >= 300000.',
+    table:'PEMBAYARAN_NON_TUNAI',
+    expectedCols:['Metode Pembayaran','Jumlah Transaksi','Total Pembayaran'],
+    order:{col:2,dir:'DESC',label:'total pembayaran'},
+    solution:`SELECT METODE_PEMBAYARAN, COUNT(*) AS JUMLAH_TRANSAKSI, SUM(JUMLAH_PEMBAYARAN) AS TOTAL_BAYAR FROM PEMBAYARAN_NON_TUNAI GROUP BY METODE_PEMBAYARAN HAVING SUM(JUMLAH_PEMBAYARAN) >= 300000 ORDER BY TOTAL_BAYAR DESC`
+  },
+  {
+    group:'Modul 5 · JOIN, Agregasi & Fungsi Skalar',
+    tag:'Modul 5 · Fungsi Skalar (UPPER & CASE)',
+    title:'Label status stok alat',
+    task:'Tampilkan nama alat dalam huruf kapital semua, stok tersedia, dan kolom keterangan bernilai \'Stok Menipis\' jika stok tersedia <= 6 atau \'Stok Aman\' jika di atas 6. Urutkan dari stok tersedia paling sedikit.',
+    hint:'Gunakan fungsi UPPER(NAMA_ALAT) dan ekspresi CASE WHEN STOK_TERSEDIA <= 6 THEN \'Stok Menipis\' ELSE \'Stok Aman\' END.',
+    table:'ALAT',
+    expectedCols:['Nama Alat Kapital','Stok Tersedia','Keterangan'],
+    order:{col:1,dir:'ASC',label:'stok tersedia'},
+    solution:`SELECT UPPER(NAMA_ALAT) AS NAMA_KAPITAL, STOK_TERSEDIA, CASE WHEN STOK_TERSEDIA <= 6 THEN 'Stok Menipis' ELSE 'Stok Aman' END AS STATUS_STOK FROM ALAT ORDER BY STOK_TERSEDIA ASC`
+  },
+  {
+    group:'Modul 5 · JOIN, Agregasi & Fungsi Skalar',
+    tag:'Modul 5 · Fungsi NVL',
+    title:'Status tanggal kembali jaminan',
+    task:'Tampilkan ID jaminan, jenis jaminan, dan tanggal dikembalikan (jika NULL tampilkan teks \'Belum Dikembalikan\') untuk jaminan dengan ID_JAMINAN >= 88. Urutkan berdasarkan ID jaminan menaik.',
+    hint:'Gunakan fungsi NVL(TANGGAL_DIKEMBALIKAN, \'Belum Dikembalikan\') pada klausa SELECT.',
+    table:'JAMINAN',
+    expectedCols:['ID Jaminan','Jenis Jaminan','Tanggal Dikembalikan'],
+    order:{col:0,dir:'ASC',label:'ID jaminan'},
+    solution:`SELECT ID_JAMINAN, JENIS_JAMINAN, NVL(TANGGAL_DIKEMBALIKAN, 'Belum Dikembalikan') AS TANGGAL_KEMBALI FROM JAMINAN WHERE ID_JAMINAN >= 88 ORDER BY ID_JAMINAN ASC`
+  },
+  {
+    group:'Modul 6 · Subquery & Gabungan Modul 1-6',
+    tag:'Modul 6 · Subquery IN',
+    title:'Alat pada transaksi bernilai besar',
+    task:'Tampilkan ID alat, nama alat, dan harga sewa untuk alat yang pernah muncul pada DETAIL_PENYEWAAN dengan SUB_TOTAL minimal 130000. Urutkan dari harga sewa tertinggi.',
+    hint:'Gunakan WHERE ID_ALAT IN (SELECT ALAT_ID_ALAT FROM DETAIL_PENYEWAAN WHERE SUB_TOTAL >= 130000).',
+    table:'ALAT',
+    expectedCols:['ID Alat','Nama Alat','Harga Sewa'],
+    order:{col:2,dir:'DESC',label:'harga sewa'},
+    solution:`SELECT ID_ALAT, NAMA_ALAT, HARGA_SEWA FROM ALAT WHERE ID_ALAT IN (SELECT ALAT_ID_ALAT FROM DETAIL_PENYEWAAN WHERE SUB_TOTAL >= 130000) ORDER BY HARGA_SEWA DESC`
+  },
+  {
+    group:'Modul 6 · Subquery & Gabungan Modul 1-6',
+    tag:'Modul 6 · Subquery NOT IN',
+    title:'Pengguna tanpa transaksi penyewaan',
+    task:'Tampilkan ID user, nama lengkap, dan role dari tabel "USER" untuk pengguna yang belum pernah tercatat melakukan penyewaan sama sekali. Urutkan berdasarkan ID user menaik.',
+    hint:'Gunakan WHERE ID_USER NOT IN (SELECT USER_ID_USER FROM PENYEWAAN).',
+    table:'USER',
+    expectedCols:['ID User','Nama Lengkap','Role'],
+    order:{col:0,dir:'ASC',label:'ID user'},
+    solution:`SELECT ID_USER, NAMA_LENGKAP, ROLE FROM "USER" WHERE ID_USER NOT IN (SELECT USER_ID_USER FROM PENYEWAAN) ORDER BY ID_USER ASC`
+  },
+  {
+    group:'Modul 6 · Subquery & Gabungan Modul 1-6',
+    tag:'Modul 6 · Correlated Subquery',
+    title:'Alat lebih mahal dari rata-rata kategorinya',
+    task:'Tampilkan nama alat, ID kategori, dan harga sewa untuk alat yang harga sewanya lebih tinggi daripada rata-rata harga sewa alat lain di kategori yang sama. Urutkan berdasarkan ID kategori menaik.',
+    hint:'Gunakan alias tabel luar (mis. a) dan bandingkan di subquery: WHERE a.HARGA_SEWA > (SELECT AVG(b.HARGA_SEWA) FROM ALAT b WHERE b.KATEGORI_ID_KATEGORI = a.KATEGORI_ID_KATEGORI).',
+    table:'ALAT',
+    expectedCols:['Nama Alat','ID Kategori','Harga Sewa'],
+    order:{col:1,dir:'ASC',label:'ID kategori'},
+    solution:`SELECT a.NAMA_ALAT, a.KATEGORI_ID_KATEGORI, a.HARGA_SEWA FROM ALAT a WHERE a.HARGA_SEWA > (SELECT AVG(b.HARGA_SEWA) FROM ALAT b WHERE b.KATEGORI_ID_KATEGORI = a.KATEGORI_ID_KATEGORI) ORDER BY a.KATEGORI_ID_KATEGORI ASC, a.HARGA_SEWA DESC`
+  },
+  {
+    group:'Modul 6 · Subquery & Gabungan Modul 1-6',
+    tag:'Gabungan Modul 1-6 · 4-Table JOIN + Subquery',
+    title:'Penyewaan aktif dengan jaminan & biaya tinggi',
+    task:'Tampilkan ID penyewaan, nama lengkap penyewa, jenis jaminan, dan total biaya untuk penyewaan berstatus \'Sedang Disewa\' yang total biayanya di atas rata-rata seluruh penyewaan \'Sedang Disewa\'. Urutkan dari total biaya tertinggi.',
+    hint:'Gabungkan PENYEWAAN, "USER", DETAIL_JAMINAN, dan JAMINAN dengan INNER JOIN, lalu filter STATUS_PENYEWAAN = \'Sedang Disewa\' dan TOTAL_BIAYA > (SELECT AVG(TOTAL_BIAYA) FROM PENYEWAAN WHERE STATUS_PENYEWAAN = \'Sedang Disewa\').',
+    table:'PENYEWAAN',
+    expectedCols:['ID Penyewaan','Nama Penyewa','Jenis Jaminan','Total Biaya'],
+    order:{col:3,dir:'DESC',label:'total biaya'},
+    solution:`SELECT p.ID_PENYEWAAN, u.NAMA_LENGKAP, j.JENIS_JAMINAN, p.TOTAL_BIAYA FROM PENYEWAAN p INNER JOIN "USER" u ON p.USER_ID_USER = u.ID_USER INNER JOIN DETAIL_JAMINAN dj ON p.ID_PENYEWAAN = dj.PENYEWAAN_ID_PENYEWAAN INNER JOIN JAMINAN j ON dj.JAMINAN_ID_JAMINAN = j.ID_JAMINAN WHERE p.STATUS_PENYEWAAN = 'Sedang Disewa' AND p.TOTAL_BIAYA > (SELECT AVG(TOTAL_BIAYA) FROM PENYEWAAN WHERE STATUS_PENYEWAAN = 'Sedang Disewa') ORDER BY p.TOTAL_BIAYA DESC`
+  },
+  {
+    group:'Modul 4 · DML & Operator Logika',
+    tag:'Modul 4 · SELECT DISTINCT',
+    title:'Daftar merk alat unik',
+    task:'Tampilkan daftar merk alat yang unik (tidak duplikat) dari tabel ALAT. Urutkan secara alfabetis (A-Z).',
+    hint:'Gunakan SELECT DISTINCT MERK FROM ALAT ORDER BY MERK ASC.',
+    table:'ALAT',
+    expectedCols:['Merk'],
+    order:{col:0,dir:'ASC',label:'merk'},
+    solution:`SELECT DISTINCT MERK FROM ALAT ORDER BY MERK ASC`
+  },
+  {
+    group:'Modul 4 · DML & Operator Logika',
+    tag:'Modul 4 · FETCH FIRST / Top-N',
+    title:'5 alat dengan harga sewa termahal',
+    task:'Tampilkan nama alat, merk, dan harga sewa untuk 5 alat dengan harga sewa tertinggi.',
+    hint:'Urutkan ORDER BY HARGA_SEWA DESC dan batasi dengan FETCH FIRST 5 ROWS ONLY.',
+    table:'ALAT',
+    expectedCols:['Nama Alat','Merk','Harga Sewa'],
+    order:{col:2,dir:'DESC',label:'harga sewa'},
+    solution:`SELECT NAMA_ALAT, MERK, HARGA_SEWA FROM ALAT ORDER BY HARGA_SEWA DESC FETCH FIRST 5 ROWS ONLY`
+  },
+  {
+    group:'Modul 4 · DML & Operator Logika',
+    tag:'Modul 4 · Operator OR / IN',
+    title:'Penyewaan berstatus Dipesan atau Sedang Disewa',
+    task:'Tampilkan ID penyewaan, tanggal sewa, status penyewaan, dan total biaya untuk transaksi yang berstatus \'Dipesan\' atau \'Sedang Disewa\'. Urutkan berdasarkan ID penyewaan menaik.',
+    hint:'Gunakan WHERE STATUS_PENYEWAAN IN (\'Dipesan\', \'Sedang Disewa\') atau operator OR.',
+    table:'PENYEWAAN',
+    expectedCols:['ID Penyewaan','Tanggal Sewa','Status Penyewaan','Total Biaya'],
+    order:{col:0,dir:'ASC',label:'ID penyewaan'},
+    solution:`SELECT ID_PENYEWAAN, TANGGAL_SEWA, STATUS_PENYEWAAN, TOTAL_BIAYA FROM PENYEWAAN WHERE STATUS_PENYEWAAN IN ('Dipesan', 'Sedang Disewa') ORDER BY ID_PENYEWAAN ASC`
+  },
+  {
+    group:'Modul 4 · DML & Operator Logika',
+    tag:'Modul 4 · NOT IN & Perbandingan',
+    title:'Alat mahal di luar merk Eiger dan Consina',
+    task:'Tampilkan nama alat, merk, dan harga sewa untuk alat yang merknya bukan \'Eiger\' dan bukan \'Consina\', serta memiliki harga sewa minimal 30000. Urutkan dari harga sewa tertinggi.',
+    hint:'Gunakan MERK NOT IN (\'Eiger\', \'Consina\') AND HARGA_SEWA >= 30000.',
+    table:'ALAT',
+    expectedCols:['Nama Alat','Merk','Harga Sewa'],
+    order:{col:2,dir:'DESC',label:'harga sewa'},
+    solution:`SELECT NAMA_ALAT, MERK, HARGA_SEWA FROM ALAT WHERE MERK NOT IN ('Eiger', 'Consina') AND HARGA_SEWA >= 30000 ORDER BY HARGA_SEWA DESC`
+  },
+  {
+    group:'Modul 5 · JOIN, Agregasi & Fungsi Skalar',
+    tag:'Modul 5 · Agregasi SUM & COUNT',
+    title:'Rekap pembayaran tunai per jenis transaksi',
+    task:'Tampilkan jenis transaksi, jumlah transaksi, dan total nominal pembayaran dari tabel PEMBAYARAN_TUNAI yang dikelompokkan berdasarkan jenis transaksi. Urutkan dari total pembayaran tertinggi.',
+    hint:'Gunakan COUNT(*) dan SUM(JUMLAH_PEMBAYARAN) dengan GROUP BY JENIS_TRANSAKSI.',
+    table:'PEMBAYARAN_TUNAI',
+    expectedCols:['Jenis Transaksi','Jumlah Transaksi','Total Pembayaran'],
+    order:{col:2,dir:'DESC',label:'total pembayaran'},
+    solution:`SELECT JENIS_TRANSAKSI, COUNT(*) AS JUMLAH_TRANSAKSI, SUM(JUMLAH_PEMBAYARAN) AS TOTAL_BAYAR FROM PEMBAYARAN_TUNAI GROUP BY JENIS_TRANSAKSI ORDER BY TOTAL_BAYAR DESC`
+  },
+  {
+    group:'Modul 5 · JOIN, Agregasi & Fungsi Skalar',
+    tag:'Modul 5 · SUBSTR & GROUP BY',
+    title:'Rekap transaksi penyewaan per bulan',
+    task:'Tampilkan bulan sewa (7 karakter pertama TANGGAL_SEWA berformat YYYY-MM), jumlah transaksi, dan total biaya penyewaan tiap bulan. Urutkan dari bulan paling awal.',
+    hint:'Gunakan SUBSTR(TANGGAL_SEWA, 1, 7) pada SELECT dan GROUP BY, lalu COUNT(*) serta SUM(TOTAL_BIAYA).',
+    table:'PENYEWAAN',
+    expectedCols:['Bulan Sewa','Jumlah Transaksi','Total Biaya'],
+    order:{col:0,dir:'ASC',label:'bulan sewa'},
+    solution:`SELECT SUBSTR(TANGGAL_SEWA, 1, 7) AS BULAN, COUNT(*) AS JUMLAH_TRANSAKSI, SUM(TOTAL_BIAYA) AS TOTAL_PENDAPATAN FROM PENYEWAAN GROUP BY SUBSTR(TANGGAL_SEWA, 1, 7) ORDER BY BULAN ASC`
+  },
+  {
+    group:'Modul 5 · JOIN, Agregasi & Fungsi Skalar',
+    tag:'Modul 5 · JOIN & Agregasi Admin',
+    title:'Aktivitas admin pemroses pembayaran non-tunai',
+    task:'Tampilkan ID user, nama lengkap admin, jumlah transaksi yang diproses, dan total nominal pembayaran non-tunai yang ditangani masing-masing admin. Urutkan dari total nominal tertinggi.',
+    hint:'Hubungkan PEMBAYARAN_NON_TUNAI dengan "USER" menggunakan INNER JOIN pada USER_ID_USER = ID_USER, lalu GROUP BY u.ID_USER, u.NAMA_LENGKAP.',
+    table:'PEMBAYARAN_NON_TUNAI',
+    expectedCols:['ID Admin','Nama Lengkap','Jumlah Transaksi','Total Nominal'],
+    order:{col:3,dir:'DESC',label:'total nominal'},
+    solution:`SELECT u.ID_USER, u.NAMA_LENGKAP, COUNT(p.ID_NONTUNAI) AS JUMLAH_TRANSAKSI, SUM(p.JUMLAH_PEMBAYARAN) AS TOTAL_NOMINAL FROM PEMBAYARAN_NON_TUNAI p INNER JOIN "USER" u ON p.USER_ID_USER = u.ID_USER GROUP BY u.ID_USER, u.NAMA_LENGKAP ORDER BY TOTAL_NOMINAL DESC`
+  },
+  {
+    group:'Modul 5 · JOIN, Agregasi & Fungsi Skalar',
+    tag:'Modul 5 · LEFT JOIN & IS NULL',
+    title:'Cek alat yang belum pernah disewa',
+    task:'Tampilkan ID alat, nama alat, dan harga sewa untuk alat yang belum pernah muncul di tabel DETAIL_PENYEWAAN. Urutkan berdasarkan ID alat menaik.',
+    hint:'Gunakan LEFT JOIN dari ALAT ke DETAIL_PENYEWAAN lalu filter WHERE d.ID_DETAIL_PENYEWAAN IS NULL.',
+    table:'ALAT',
+    expectedCols:['ID Alat','Nama Alat','Harga Sewa'],
+    order:{col:0,dir:'ASC',label:'ID alat'},
+    solution:`SELECT a.ID_ALAT, a.NAMA_ALAT, a.HARGA_SEWA FROM ALAT a LEFT JOIN DETAIL_PENYEWAAN d ON a.ID_ALAT = d.ALAT_ID_ALAT WHERE d.ID_DETAIL_PENYEWAAN IS NULL ORDER BY a.ID_ALAT ASC`
+  },
+  {
+    group:'Modul 5 · JOIN, Agregasi & Fungsi Skalar',
+    tag:'Modul 5 · Operasi Aritmetika',
+    title:'Alat dengan jumlah unit terpakai >= 3',
+    task:'Tampilkan nama alat, stok total, stok tersedia, dan selisih stok yang sedang terpakai (STOK_TOTAL - STOK_TERSEDIA) khusus untuk alat yang sedang terpakai minimal 3 unit. Urutkan dari jumlah terpakai terbanyak.',
+    hint:'Hitung (STOK_TOTAL - STOK_TERSEDIA) pada SELECT dan filter dengan WHERE (STOK_TOTAL - STOK_TERSEDIA) >= 3.',
+    table:'ALAT',
+    expectedCols:['Nama Alat','Stok Total','Stok Tersedia','Stok Terpakai'],
+    order:{col:3,dir:'DESC',label:'stok terpakai'},
+    solution:`SELECT NAMA_ALAT, STOK_TOTAL, STOK_TERSEDIA, (STOK_TOTAL - STOK_TERSEDIA) AS STOK_TERPAKAI FROM ALAT WHERE (STOK_TOTAL - STOK_TERSEDIA) >= 3 ORDER BY STOK_TERPAKAI DESC`
+  },
+  {
+    group:'Modul 6 · Subquery & Gabungan Modul 1-6',
+    tag:'Modul 6 · Operator EXISTS',
+    title:'Kategori yang memiliki alat premium',
+    task:'Tampilkan ID kategori dan nama kategori untuk kategori yang memiliki minimal satu alat dengan harga sewa >= 70000. Urutkan berdasarkan ID kategori menaik.',
+    hint:'Gunakan WHERE EXISTS (SELECT 1 FROM ALAT a WHERE a.KATEGORI_ID_KATEGORI = k.ID_KATEGORI AND a.HARGA_SEWA >= 70000).',
+    table:'KATEGORI',
+    expectedCols:['ID Kategori','Nama Kategori'],
+    order:{col:0,dir:'ASC',label:'ID kategori'},
+    solution:`SELECT k.ID_KATEGORI, k.NAMA_KATEGORI FROM KATEGORI k WHERE EXISTS (SELECT 1 FROM ALAT a WHERE a.KATEGORI_ID_KATEGORI = k.ID_KATEGORI AND a.HARGA_SEWA >= 70000) ORDER BY k.ID_KATEGORI ASC`
+  },
+  {
+    group:'Modul 6 · Subquery & Gabungan Modul 1-6',
+    tag:'Modul 6 · JOIN, GROUP BY & HAVING',
+    title:'Pelanggan loyal dengan total belanja > 200000',
+    task:'Tampilkan ID user, nama lengkap pelanggan, dan total biaya seluruh penyewaannya khusus untuk pelanggan yang total belanjanya di atas 200000. Urutkan dari total belanja tertinggi.',
+    hint:'Hubungkan PENYEWAAN dan "USER", kelompokkan berdasarkan ID_USER dan NAMA_LENGKAP, lalu filter HAVING SUM(p.TOTAL_BIAYA) > 200000.',
+    table:'PENYEWAAN',
+    expectedCols:['ID User','Nama Lengkap','Total Belanja'],
+    order:{col:2,dir:'DESC',label:'total belanja'},
+    solution:`SELECT u.ID_USER, u.NAMA_LENGKAP, SUM(p.TOTAL_BIAYA) AS TOTAL_BELANJA FROM PENYEWAAN p INNER JOIN "USER" u ON p.USER_ID_USER = u.ID_USER GROUP BY u.ID_USER, u.NAMA_LENGKAP HAVING SUM(p.TOTAL_BIAYA) > 200000 ORDER BY TOTAL_BELANJA DESC`
+  },
+  {
+    group:'Modul 6 · Subquery & Gabungan Modul 1-6',
+    tag:'Gabungan Modul 1-6 · Multi-JOIN & NVL',
+    title:'Status DP tunai pada penyewaan aktif',
+    task:'Tampilkan ID penyewaan, nama lengkap penyewa, jenis transaksi tunai (tampilkan \'Belum Ada\' jika NULL), dan total biaya untuk penyewaan berstatus \'Sedang Disewa\' yang total biayanya >= 30000. Urutkan berdasarkan ID penyewaan menaik.',
+    hint:'Gunakan INNER JOIN ke "USER" dan LEFT JOIN ke PEMBAYARAN_TUNAI, lalu pakai NVL(pt.JENIS_TRANSAKSI, \'Belum Ada\').',
+    table:'PENYEWAAN',
+    expectedCols:['ID Penyewaan','Nama Penyewa','Jenis Pembayaran Tunai','Total Biaya'],
+    order:{col:0,dir:'ASC',label:'ID penyewaan'},
+    solution:`SELECT p.ID_PENYEWAAN, u.NAMA_LENGKAP, NVL(pt.JENIS_TRANSAKSI, 'Belum Ada') AS JENIS_TUNAI, p.TOTAL_BIAYA FROM PENYEWAAN p INNER JOIN "USER" u ON p.USER_ID_USER = u.ID_USER LEFT JOIN PEMBAYARAN_TUNAI pt ON p.ID_PENYEWAAN = pt.PENYEWAAN_ID_PENYEWAAN WHERE p.STATUS_PENYEWAAN = 'Sedang Disewa' AND p.TOTAL_BIAYA >= 30000 ORDER BY p.ID_PENYEWAAN ASC`
+  },
+  {
+    group:'Modul 3 · DDL (Struktur Tabel)',
+    tag:'Modul 3 · CREATE TABLE',
+    title:'Buat tabel baru PROMO',
+    task:'Buatlah tabel baru bernama PROMO dengan 3 kolom: ID_PROMO (NUMBER PRIMARY KEY), KODE_PROMO (VARCHAR2(20)), dan DISKON (NUMBER).',
+    hint:'Gunakan sintaks: CREATE TABLE PROMO (ID_PROMO NUMBER PRIMARY KEY, KODE_PROMO VARCHAR2(20), DISKON NUMBER);',
+    table:'ALAT',
+    verifyTable:'PROMO',
+    solution:`CREATE TABLE PROMO (ID_PROMO NUMBER PRIMARY KEY, KODE_PROMO VARCHAR2(20), DISKON NUMBER)`
+  },
+  {
+    group:'Modul 3 · DDL (Struktur Tabel)',
+    tag:'Modul 3 · ALTER TABLE ADD',
+    title:'Tambah kolom pada tabel KATEGORI',
+    task:'Tambahkan kolom baru bernama KETERANGAN bertipe VARCHAR2(100) ke dalam tabel KATEGORI.',
+    hint:'Gunakan perintah: ALTER TABLE KATEGORI ADD KETERANGAN VARCHAR2(100);',
+    table:'KATEGORI',
+    verifyTable:'KATEGORI',
+    solution:`ALTER TABLE KATEGORI ADD KETERANGAN VARCHAR2(100)`
+  },
+  {
+    group:'Modul 4 · DML (INSERT, UPDATE, DELETE)',
+    tag:'Modul 4 · INSERT INTO',
+    title:'Tambah kategori baru',
+    task:'Tambahkan 1 baris data baru ke tabel KATEGORI dengan ID_KATEGORI = 16, NAMA_KATEGORI = \'Peralatan Panjat\', dan DESKRIPSI = \'Harness, carabiner, dan tali karmantel untuk panjat tebing\'.',
+    hint:'Gunakan INSERT INTO KATEGORI (ID_KATEGORI, NAMA_KATEGORI, DESKRIPSI) VALUES (...);',
+    table:'KATEGORI',
+    verifyTable:'KATEGORI',
+    solution:`INSERT INTO KATEGORI (ID_KATEGORI, NAMA_KATEGORI, DESKRIPSI) VALUES (16, 'Peralatan Panjat', 'Harness, carabiner, dan tali karmantel untuk panjat tebing')`
+  },
+  {
+    group:'Modul 4 · DML (INSERT, UPDATE, DELETE)',
+    tag:'Modul 4 · INSERT INTO (dengan NULL)',
+    title:'Tambah data jaminan baru',
+    task:'Tambahkan 1 baris ke tabel JAMINAN dengan ID_JAMINAN = 101, JENIS_JAMINAN = \'KTP Elektronik\', STATUS_JAMINAN = \'Ditahan\', TANGGAL_DITERIMA = \'2026-12-05\', dan TANGGAL_DIKEMBALIKAN = NULL.',
+    hint:'Gunakan INSERT INTO JAMINAN (ID_JAMINAN, JENIS_JAMINAN, STATUS_JAMINAN, TANGGAL_DITERIMA, TANGGAL_DIKEMBALIKAN) VALUES (101, \'KTP Elektronik\', \'Ditahan\', \'2026-12-05\', NULL);',
+    table:'JAMINAN',
+    verifyTable:'JAMINAN',
+    solution:`INSERT INTO JAMINAN (ID_JAMINAN, JENIS_JAMINAN, STATUS_JAMINAN, TANGGAL_DITERIMA, TANGGAL_DIKEMBALIKAN) VALUES (101, 'KTP Elektronik', 'Ditahan', '2026-12-05', NULL)`
+  },
+  {
+    group:'Modul 4 · DML (INSERT, UPDATE, DELETE)',
+    tag:'Modul 4 · UPDATE & WHERE',
+    title:'Naikkan harga sewa merk Naturehike',
+    task:'Ubah data pada tabel ALAT: naikkan HARGA_SEWA sebesar 5000 (HARGA_SEWA + 5000) khusus untuk semua alat dengan MERK = \'Naturehike\' dan KONDISI = \'Baik\'.',
+    hint:'Gunakan UPDATE ALAT SET HARGA_SEWA = HARGA_SEWA + 5000 WHERE MERK = \'Naturehike\' AND KONDISI = \'Baik\';',
+    table:'ALAT',
+    verifyTable:'ALAT',
+    solution:`UPDATE ALAT SET HARGA_SEWA = HARGA_SEWA + 5000 WHERE MERK = 'Naturehike' AND KONDISI = 'Baik'`
+  },
+  {
+    group:'Modul 4 · DML (INSERT, UPDATE, DELETE)',
+    tag:'Modul 4 · DELETE FROM',
+    title:'Hapus data jaminan ID 100',
+    task:'Hapus 1 baris data dari tabel JAMINAN yang memiliki ID_JAMINAN = 100.',
+    hint:'Gunakan perintah: DELETE FROM JAMINAN WHERE ID_JAMINAN = 100;',
+    table:'JAMINAN',
+    verifyTable:'JAMINAN',
+    solution:`DELETE FROM JAMINAN WHERE ID_JAMINAN = 100`
+  }
+];
+const byId = id => document.getElementById(id);
+const key = 'psbd-camping-k14';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
+const drafts = saved.drafts || {};
+const completed = new Set(saved.completed || []);
+let theme = saved.theme || 'light';
+let soundEnabled = saved.soundEnabled !== false;
+let current = Number.isInteger(saved.current) && saved.current >= 0 && saved.current < cases.length ? saved.current : 0;
+const editor = byId('editor');
+
+const SoundFX = (() => {
+  let ctx = null;
+  let noiseBuf = null;
+  let masterOut = null;
+  function getCtx() {
+    if (!soundEnabled) return null;
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      ctx = new AC();
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -12;
+      comp.knee.value = 12;
+      comp.ratio.value = 8;
+      comp.attack.value = 0.002;
+      comp.release.value = 0.1;
+      const masterGain = ctx.createGain();
+      masterGain.gain.value = 1.8;
+      masterGain.connect(comp).connect(ctx.destination);
+      masterOut = masterGain;
+
+      const len = Math.floor(ctx.sampleRate * 0.04);
+      noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = noiseBuf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.3));
+    }
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    return ctx;
+  }
+  function playKey(kind = 'normal') {
+    const c = getCtx();
+    if (!c) return;
+    const now = c.currentTime;
+    const src = c.createBufferSource();
+    src.buffer = noiseBuf;
+    const filter = c.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = kind === 'enter' ? 950 : kind === 'space' ? 1200 : kind === 'back' ? 1600 : 2100 + Math.random() * 350;
+    filter.Q.value = 1.2;
+    const ng = c.createGain();
+    ng.gain.setValueAtTime(kind === 'enter' ? 0.85 : 0.65, now);
+    ng.gain.exponentialRampToValueAtTime(0.001, now + 0.036);
+    src.connect(filter).connect(ng).connect(masterOut);
+    src.start(now);
+
+    const osc = c.createOscillator();
+    const og = c.createGain();
+    osc.type = 'triangle';
+    const startFreq = kind === 'enter' ? 150 : kind === 'space' ? 180 : kind === 'back' ? 270 : 230 + Math.random() * 30;
+    osc.frequency.setValueAtTime(startFreq, now);
+    osc.frequency.exponentialRampToValueAtTime(65, now + 0.034);
+    og.gain.setValueAtTime(kind === 'enter' ? 0.75 : 0.55, now);
+    og.gain.exponentialRampToValueAtTime(0.001, now + 0.036);
+    osc.connect(og).connect(masterOut);
+    osc.start(now);
+    osc.stop(now + 0.038);
+  }
+  function playCorrect() {
+    const c = getCtx();
+    if (!c) return;
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    const now = c.currentTime;
+    notes.forEach((freq, i) => {
+      const t = now + i * 0.065;
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(0.75, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+      osc.connect(g).connect(masterOut);
+      osc.start(t);
+      osc.stop(t + 0.29);
+    });
+  }
+  function playWrong() {
+    const c = getCtx();
+    if (!c) return;
+    const notes = [196, 146.83];
+    const now = c.currentTime;
+    notes.forEach((freq, i) => {
+      const t = now + i * 0.11;
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(0.65, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+      osc.connect(g).connect(masterOut);
+      osc.start(t);
+      osc.stop(t + 0.21);
+    });
+  }
+  return { playKey, playCorrect, playWrong };
+})();
+
+function applySoundLabel() {
+  byId('soundToggle').textContent = soundEnabled ? '🔊 Suara' : '🔇 Bisu';
+}
+applySoundLabel();
+byId('soundToggle').onclick = () => {
+  soundEnabled = !soundEnabled;
+  applySoundLabel();
+  persist();
+  if (soundEnabled) SoundFX.playKey('normal');
+};
+
+function applyTheme(nextTheme) {
+  theme = nextTheme === 'dark' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', theme);
+  byId('themeToggle').textContent = theme === 'dark' ? '☀ Light' : '☾ One Dark';
+}
+
+applyTheme(theme);
+byId('themeToggle').onclick = () => {
+  applyTheme(theme === 'dark' ? 'light' : 'dark');
+  persist();
+};
+
+function persist() {
+  try { localStorage.setItem(key, JSON.stringify({drafts, completed:[...completed], theme, soundEnabled, current})); }
+  catch { byId('feedback').textContent = 'Penyimpanan lokal tidak tersedia. Unduh draft untuk menyimpannya.'; }
+}
+
+function renderNavigation() {
+  const selectEl = byId('caseSelect');
+  const groups = new Map();
+  cases.forEach((item, index) => {
+    const gName = item.group || 'Latihan';
+    if (!groups.has(gName)) groups.set(gName, []);
+    groups.get(gName).push({ item, index });
+  });
+  const nodes = [];
+  for (const [gName, list] of groups.entries()) {
+    const og = document.createElement('optgroup');
+    og.label = gName;
+    for (const { item, index } of list) {
+      const opt = new Option((index + 1) + '. ' + item.title + (completed.has(index) ? ' ✓' : ''), String(index));
+      og.append(opt);
+    }
+    nodes.push(og);
+  }
+  selectEl.replaceChildren(...nodes);
+  selectEl.value = String(current);
+  byId('prevCase').disabled = current === 0;
+  byId('nextCase').disabled = current === cases.length - 1;
+  byId('progressBadge').textContent = completed.size + '/' + cases.length + ' Selesai';
+  byId('complete').textContent = completed.has(current) ? 'Selesai ✓' : 'Tandai selesai';
+}
+
+function renderCase(index) {
+  current = index;
+  const item = cases[index];
+  byId('caseTag').textContent = item.tag || 'Latihan SQL';
+  byId('caseTitle').textContent = (index + 1) + '. ' + item.title;
+  byId('prompt').textContent = item.task;
+  byId('hint').textContent = item.hint;
+  byId('feedback').textContent = '';
+  byId('resultBox').hidden = true;
+  document.querySelector('details').open = false;
+  editor.value = drafts[index] || '';
+  syncHighlight();
+  renderNavigation();
+  persist();
+}
+
+byId('caseSelect').onchange = e => renderCase(Number(e.target.value));
+byId('prevCase').onclick = () => { if (current > 0) renderCase(current - 1); };
+byId('nextCase').onclick = () => { if (current < cases.length - 1) renderCase(current + 1); };
+
+let db = structuredClone(data);
+let dbModified = false;
+
+function resetDatabase() {
+  db = structuredClone(data);
+  dbModified = false;
+  byId('resetDb').hidden = true;
+  byId('feedback').textContent = 'Data tabel dikembalikan ke kondisi awal.';
+}
+
+const highlightEl = byId('highlight');
+const highlightWrap = byId('highlightWrap');
+const lineNumbersEl = byId('lineNumbers');
+const HL_KEYWORDS = new Set([
+  'SELECT','DISTINCT','FROM','WHERE','AND','OR','NOT','IN','IS','NULL','BETWEEN','LIKE',
+  'INNER','LEFT','RIGHT','FULL','OUTER','CROSS','JOIN','ON','AS','GROUP','BY','HAVING',
+  'ORDER','ASC','DESC','LIMIT','OFFSET','FETCH','FIRST','NEXT','ROW','ROWS','ONLY',
+  'CASE','WHEN','THEN','ELSE','END','EXISTS','TRUE','FALSE','UNION','ALL',
+  'INSERT','INTO','VALUES','UPDATE','SET','DELETE','DUAL',
+  'CREATE','TABLE','ALTER','ADD','DROP','COLUMN','MODIFY','PRIMARY','KEY','REFERENCES','UNIQUE','CHECK','DEFAULT','CONSTRAINT'
+]);
+const HL_FUNCS = new Set([
+  'COUNT','SUM','AVG','MIN','MAX','SYSDATE','CURRENT_DATE','TRUNC','TO_DATE','TO_CHAR',
+  'NVL','COALESCE','ROUND','UPPER','LOWER','LENGTH','SUBSTR','ABS','CEIL','FLOOR','MOD'
+]);
+const HL_TABLES = new Set(Object.keys(data));
+
+function escHtml(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function highlightSql(src) {
+  let out = '';
+  let i = 0;
+  while (i < src.length) {
+    const ch = src[i];
+    if (ch === '-' && src[i + 1] === '-') {
+      let end = src.indexOf('\n', i);
+      if (end === -1) end = src.length;
+      out += '<span class="tok-cmt">' + escHtml(src.slice(i, end)) + '</span>';
+      i = end;
+    } else if (ch === '/' && src[i + 1] === '*') {
+      let end = src.indexOf('*/', i + 2);
+      end = end === -1 ? src.length : end + 2;
+      out += '<span class="tok-cmt">' + escHtml(src.slice(i, end)) + '</span>';
+      i = end;
+    } else if (ch === "'") {
+      let j = i + 1;
+      while (j < src.length) {
+        if (src[j] === "'" && src[j + 1] === "'") j += 2;
+        else if (src[j] === "'") { j++; break; }
+        else j++;
+      }
+      out += '<span class="tok-str">' + escHtml(src.slice(i, j)) + '</span>';
+      i = j;
+    } else if (ch === '"') {
+      let j = i + 1;
+      while (j < src.length && src[j] !== '"') j++;
+      if (j < src.length) j++;
+      out += '<span class="tok-qid">' + escHtml(src.slice(i, j)) + '</span>';
+      i = j;
+    } else if (/[0-9]/.test(ch)) {
+      let j = i;
+      while (j < src.length && /[0-9.]/.test(src[j])) j++;
+      out += '<span class="tok-num">' + escHtml(src.slice(i, j)) + '</span>';
+      i = j;
+    } else if (/[A-Za-z_]/.test(ch)) {
+      let j = i;
+      while (j < src.length && /[A-Za-z0-9_$#]/.test(src[j])) j++;
+      const word = src.slice(i, j);
+      const up = word.toUpperCase();
+      if (HL_KEYWORDS.has(up)) out += '<span class="tok-kw">' + escHtml(word) + '</span>';
+      else if (HL_FUNCS.has(up)) out += '<span class="tok-fn">' + escHtml(word) + '</span>';
+      else if (HL_TABLES.has(up)) out += '<span class="tok-tbl">' + escHtml(word) + '</span>';
+      else out += escHtml(word);
+      i = j;
+    } else if ('=<>!|+-*/%(),.;'.includes(ch)) {
+      out += '<span class="tok-op">' + escHtml(ch) + '</span>';
+      i++;
+    } else {
+      out += escHtml(ch);
+      i++;
+    }
+  }
+  return out + (src.endsWith('\n') ? ' ' : '');
+}
+
+function syncScroll() {
+  highlightWrap.scrollTop = editor.scrollTop;
+  highlightWrap.scrollLeft = editor.scrollLeft;
+  lineNumbersEl.scrollTop = editor.scrollTop;
+}
+
+function syncHighlight() {
+  highlightEl.innerHTML = highlightSql(editor.value);
+  const count = editor.value ? editor.value.split('\n').length : 1;
+  let nums = '';
+  for (let i = 1; i <= count; i++) nums += (i > 1 ? '\n' : '') + i;
+  lineNumbersEl.textContent = nums + '\n';
+  syncScroll();
+}
+
+editor.oninput = () => { drafts[current] = editor.value; syncHighlight(); persist(); };
+editor.onscroll = syncScroll;
+if (typeof ResizeObserver !== 'undefined') {
+  new ResizeObserver(syncScroll).observe(editor);
+}
+byId('resetDb').onclick = resetDatabase;
+byId('complete').onclick = () => {
+  if (completed.has(current)) completed.delete(current);
+  else completed.add(current);
+  renderNavigation();
+  persist();
+};
+
+// --- Pure JS Oracle-friendly SQL Engine ---
+const SqlEngine = (() => {
+  let activeDb = db;
+  const KEYWORDS = new Set([
+    'SELECT','DISTINCT','FROM','WHERE','AND','OR','NOT','IN','IS','NULL','BETWEEN','LIKE',
+    'INNER','LEFT','RIGHT','FULL','OUTER','CROSS','JOIN','ON','AS','GROUP','BY','HAVING',
+    'ORDER','ASC','DESC','LIMIT','OFFSET','FETCH','FIRST','NEXT','ROW','ROWS','ONLY',
+    'CASE','WHEN','THEN','ELSE','END','EXISTS','TRUE','FALSE','UNION','ALL',
+    'INSERT','INTO','VALUES','UPDATE','SET','DELETE','SYSDATE','CURRENT_DATE','DUAL',
+    'CREATE','TABLE','ALTER','ADD','DROP','COLUMN','MODIFY','PRIMARY','KEY','REFERENCES','UNIQUE','CHECK','DEFAULT','CONSTRAINT'
+  ]);
+  const AGGS = new Set(['COUNT','SUM','AVG','MIN','MAX']);
+
+  function tokenize(sql) {
+    const tokens = [];
+    let i = 0;
+    while (i < sql.length) {
+      const ch = sql[i];
+      if (/\s/.test(ch)) { i++; continue; }
+      if (ch === '-' && sql[i + 1] === '-') {
+        while (i < sql.length && sql[i] !== '\n') i++;
+        continue;
+      }
+      if (ch === '/' && sql[i + 1] === '*') {
+        i += 2;
+        while (i < sql.length && !(sql[i] === '*' && sql[i + 1] === '/')) i++;
+        i += 2;
+        continue;
+      }
+      if (ch === "'") {
+        let val = '';
+        i++;
+        while (i < sql.length) {
+          if (sql[i] === "'" && sql[i + 1] === "'") { val += "'"; i += 2; }
+          else if (sql[i] === "'") { i++; break; }
+          else { val += sql[i++]; }
+        }
+        tokens.push({ type: 'STRING', value: val });
+        continue;
+      }
+      if (ch === '"') {
+        let val = '';
+        i++;
+        while (i < sql.length && sql[i] !== '"') val += sql[i++];
+        if (sql[i] !== '"') throw new Error('Tanda kutip ganda (") belum ditutup.');
+        i++;
+        tokens.push({ type: 'IDENT', value: val, quoted: true });
+        continue;
+      }
+      if (/[0-9]/.test(ch) || (ch === '.' && /[0-9]/.test(sql[i + 1] || ''))) {
+        let num = '';
+        while (i < sql.length && /[0-9.]/.test(sql[i])) num += sql[i++];
+        tokens.push({ type: 'NUMBER', value: Number(num) });
+        continue;
+      }
+      const two = sql.slice(i, i + 2);
+      if (['<=','>=','<>','!=','||'].includes(two)) {
+        tokens.push({ type: 'OP', value: two });
+        i += 2;
+        continue;
+      }
+      if ('=<>+-*/%(),.;'.includes(ch)) {
+        tokens.push({ type: ch === ';' ? 'SEMI' : 'OP', value: ch });
+        i++;
+        continue;
+      }
+      if (/[A-Za-z_]/.test(ch)) {
+        let id = '';
+        while (i < sql.length && /[A-Za-z0-9_$#]/.test(sql[i])) id += sql[i++];
+        const up = id.toUpperCase();
+        if (KEYWORDS.has(up)) tokens.push({ type: 'KW', value: up, raw: id });
+        else tokens.push({ type: 'IDENT', value: id, quoted: false });
+        continue;
+      }
+      throw new Error('Karakter tidak dikenali: ' + ch);
+    }
+    return tokens;
+  }
+
+  function parse(tokens) {
+    let pos = 0;
+    const peek = (o = 0) => tokens[pos + o];
+    const next = () => tokens[pos++];
+    const isKw = (kw, o = 0) => peek(o)?.type === 'KW' && peek(o).value === kw;
+    const isOp = (op, o = 0) => peek(o)?.type === 'OP' && peek(o).value === op;
+    const eatKw = kw => { if (isKw(kw)) { next(); return true; } return false; };
+    const eatOp = op => { if (isOp(op)) { next(); return true; } return false; };
+    const expectKw = kw => { if (!eatKw(kw)) throw new Error('Diharapkan kata kunci ' + kw + (peek() ? ' sebelum "' + (peek().raw || peek().value) + '"' : '') + '.'); };
+    const expectOp = op => { if (!eatOp(op)) throw new Error('Diharapkan "' + op + '"' + (peek() ? ' sebelum "' + (peek().raw || peek().value) + '"' : '') + '.'); };
+    const expectIdent = () => {
+      const t = peek();
+      if (!t || (t.type !== 'IDENT' && t.type !== 'KW')) throw new Error('Diharapkan nama tabel atau kolom.');
+      next();
+      return t.type === 'KW' ? t.value : t.value;
+    };
+
+    function parseAlias() {
+      if (eatKw('AS')) return expectIdent();
+      const t = peek();
+      if (!t) return null;
+      if (t.type === 'IDENT') { next(); return t.value; }
+      return null;
+    }
+
+    function parseAll() {
+      const stmts = [];
+      while (pos < tokens.length) {
+        while (peek()?.type === 'SEMI') pos++;
+        if (pos >= tokens.length) break;
+        stmts.push(parseStatement());
+        while (peek()?.type === 'SEMI') pos++;
+      }
+      return stmts;
+    }
+
+    function parseStatement() {
+      if (isKw('SELECT') || isOp('(')) return parseSelectWithUnion();
+      if (isKw('INSERT')) return parseInsert();
+      if (isKw('UPDATE')) return parseUpdate();
+      if (isKw('DELETE')) return parseDelete();
+      if (isKw('CREATE')) return parseCreateTable();
+      if (isKw('ALTER')) return parseAlterTable();
+      if (isKw('DROP')) return parseDropTable();
+      throw new Error('Perintah SQL tidak didukung: ' + (peek()?.raw || peek()?.value || 'kosong') + '. Gunakan SELECT, INSERT, UPDATE, DELETE, CREATE TABLE, ALTER TABLE, atau DROP TABLE.');
+    }
+
+    function skipBalancedParens() {
+      expectOp('(');
+      let depth = 1;
+      while (depth > 0 && pos < tokens.length) {
+        const t = next();
+        if (t.type === 'OP' && t.value === '(') depth++;
+        else if (t.type === 'OP' && t.value === ')') depth--;
+      }
+      if (depth !== 0) throw new Error('Tanda kurung tidak seimbang.');
+    }
+
+    function parseColDefName() {
+      if (isKw('CONSTRAINT') || isKw('PRIMARY') || isKw('UNIQUE') || isKw('CHECK') || (peek()?.type === 'IDENT' && peek().value.toUpperCase() === 'FOREIGN')) {
+        while (pos < tokens.length && !isOp(',') && !isOp(')')) {
+          if (isOp('(')) skipBalancedParens();
+          else next();
+        }
+        return null;
+      }
+      const colName = expectIdent().toUpperCase();
+      while (pos < tokens.length && !isOp(',') && !isOp(')')) {
+        if (isOp('(')) skipBalancedParens();
+        else next();
+      }
+      return colName;
+    }
+
+    function parseCreateTable() {
+      expectKw('CREATE'); expectKw('TABLE');
+      const table = expectIdent().toUpperCase();
+      expectOp('(');
+      const cols = [];
+      do {
+        const c = parseColDefName();
+        if (c) cols.push(c);
+      } while (eatOp(','));
+      expectOp(')');
+      if (!cols.length) throw new Error('CREATE TABLE harus memiliki minimal satu kolom.');
+      return { type: 'CREATE_TABLE', table, cols };
+    }
+
+    function parseAlterTable() {
+      expectKw('ALTER'); expectKw('TABLE');
+      const table = expectIdent().toUpperCase();
+      if (eatKw('ADD')) {
+        const cols = [];
+        if (eatOp('(')) {
+          do {
+            const c = parseColDefName();
+            if (c) cols.push(c);
+          } while (eatOp(','));
+          expectOp(')');
+        } else {
+          const c = parseColDefName();
+          if (c) cols.push(c);
+        }
+        return { type: 'ALTER_ADD', table, cols };
+      }
+      if (eatKw('DROP')) {
+        expectKw('COLUMN');
+        const col = expectIdent().toUpperCase();
+        return { type: 'ALTER_DROP', table, col };
+      }
+      if (eatKw('MODIFY')) {
+        while (pos < tokens.length && peek()?.type !== 'SEMI') next();
+        return { type: 'ALTER_MODIFY', table };
+      }
+      throw new Error('Perintah ALTER TABLE harus menggunakan ADD, DROP COLUMN, atau MODIFY.');
+    }
+
+    function parseDropTable() {
+      expectKw('DROP'); expectKw('TABLE');
+      const table = expectIdent().toUpperCase();
+      return { type: 'DROP_TABLE', table };
+    }
+
+    function parseSelectWithUnion() {
+      let left = isOp('(') ? (() => { expectOp('('); const s = parseSelectWithUnion(); expectOp(')'); return s; })() : parseSelect();
+      while (eatKw('UNION')) {
+        const all = eatKw('ALL');
+        const right = isOp('(') ? (() => { expectOp('('); const s = parseSelectWithUnion(); expectOp(')'); return s; })() : parseSelect();
+        left = { type: 'UNION', all, left, right };
+      }
+      return left;
+    }
+
+    function parseSelect() {
+      expectKw('SELECT');
+      const distinct = eatKw('DISTINCT');
+      const columns = [];
+      do {
+        if (eatOp('*')) {
+          columns.push({ type: 'STAR', table: null });
+        } else if ((peek()?.type === 'IDENT' || peek()?.type === 'KW') && isOp('.', 1) && isOp('*', 2)) {
+          const tbl = expectIdent();
+          expectOp('.'); expectOp('*');
+          columns.push({ type: 'STAR', table: tbl.toUpperCase() });
+        } else {
+          const expr = parseExpr();
+          const alias = parseAlias();
+          columns.push({ type: 'EXPR', expr, alias });
+        }
+      } while (eatOp(','));
+
+      let from = null;
+      const joins = [];
+      if (eatKw('FROM')) {
+        from = parseTableRef();
+        while (true) {
+          let joinType = null;
+          if (eatOp(',')) joinType = 'CROSS';
+          else if (eatKw('INNER')) { expectKw('JOIN'); joinType = 'INNER'; }
+          else if (eatKw('LEFT')) { eatKw('OUTER'); expectKw('JOIN'); joinType = 'LEFT'; }
+          else if (eatKw('RIGHT')) { eatKw('OUTER'); expectKw('JOIN'); joinType = 'RIGHT'; }
+          else if (eatKw('FULL')) { eatKw('OUTER'); expectKw('JOIN'); joinType = 'FULL'; }
+          else if (eatKw('CROSS')) { expectKw('JOIN'); joinType = 'CROSS'; }
+          else if (eatKw('JOIN')) { joinType = 'INNER'; }
+          if (!joinType) break;
+          const right = parseTableRef();
+          let on = null;
+          if (joinType !== 'CROSS') {
+            expectKw('ON');
+            on = parseExpr();
+          }
+          joins.push({ joinType, right, on });
+        }
+      }
+
+      const where = eatKw('WHERE') ? parseExpr() : null;
+      let groupBy = null;
+      if (eatKw('GROUP')) {
+        expectKw('BY');
+        groupBy = [];
+        do { groupBy.push(parseExpr()); } while (eatOp(','));
+      }
+      const having = eatKw('HAVING') ? parseExpr() : null;
+      let orderBy = null;
+      if (eatKw('ORDER')) {
+        expectKw('BY');
+        orderBy = [];
+        do {
+          const expr = parseExpr();
+          let dir = 'ASC';
+          if (eatKw('ASC')) dir = 'ASC';
+          else if (eatKw('DESC')) dir = 'DESC';
+          orderBy.push({ expr, dir });
+        } while (eatOp(','));
+      }
+      let limit = null;
+      if (eatKw('LIMIT')) {
+        const t = next();
+        if (t?.type !== 'NUMBER') throw new Error('LIMIT harus berupa angka.');
+        limit = t.value;
+      } else if (eatKw('FETCH')) {
+        if (!eatKw('FIRST')) expectKw('NEXT');
+        const t = next();
+        if (t?.type !== 'NUMBER') throw new Error('FETCH FIRST harus berupa angka.');
+        if (!eatKw('ROW')) expectKw('ROWS');
+        expectKw('ONLY');
+        limit = t.value;
+      }
+      return { type: 'SELECT', distinct, columns, from, joins, where, groupBy, having, orderBy, limit };
+    }
+
+    function parseTableRef() {
+      if (eatOp('(')) {
+        const sub = parseSelectWithUnion();
+        expectOp(')');
+        const alias = parseAlias();
+        return { type: 'SUBQUERY', sub, alias: alias ? alias.toUpperCase() : null };
+      }
+      const name = expectIdent().toUpperCase();
+      const alias = parseAlias();
+      return { type: 'TABLE', name, alias: alias ? alias.toUpperCase() : name };
+    }
+
+    function parseInsert() {
+      expectKw('INSERT'); expectKw('INTO');
+      const table = expectIdent().toUpperCase();
+      let cols = null;
+      if (eatOp('(')) {
+        cols = [];
+        do { cols.push(expectIdent().toUpperCase()); } while (eatOp(','));
+        expectOp(')');
+      }
+      expectKw('VALUES');
+      const rows = [];
+      do {
+        expectOp('(');
+        const vals = [];
+        do { vals.push(parseExpr()); } while (eatOp(','));
+        expectOp(')');
+        rows.push(vals);
+      } while (eatOp(','));
+      return { type: 'INSERT', table, cols, rows };
+    }
+
+    function parseUpdate() {
+      expectKw('UPDATE');
+      const table = expectIdent().toUpperCase();
+      expectKw('SET');
+      const sets = [];
+      do {
+        const col = expectIdent().toUpperCase();
+        expectOp('=');
+        const expr = parseExpr();
+        sets.push({ col, expr });
+      } while (eatOp(','));
+      const where = eatKw('WHERE') ? parseExpr() : null;
+      return { type: 'UPDATE', table, sets, where };
+    }
+
+    function parseDelete() {
+      expectKw('DELETE');
+      eatKw('FROM');
+      const table = expectIdent().toUpperCase();
+      const where = eatKw('WHERE') ? parseExpr() : null;
+      return { type: 'DELETE', table, where };
+    }
+
+    function parseExpr() { return parseOr(); }
+
+    function parseOr() {
+      let left = parseAnd();
+      while (eatKw('OR')) left = { type: 'BIN', op: 'OR', left, right: parseAnd() };
+      return left;
+    }
+
+    function parseAnd() {
+      let left = parseNot();
+      while (eatKw('AND')) left = { type: 'BIN', op: 'AND', left, right: parseNot() };
+      return left;
+    }
+
+    function parseNot() {
+      if (eatKw('NOT')) return { type: 'UNARY', op: 'NOT', expr: parseNot() };
+      return parseComparison();
+    }
+
+    function parseComparison() {
+      let left = parseAdd();
+      while (true) {
+        if (isOp('=') || isOp('!=') || isOp('<>') || isOp('<') || isOp('<=') || isOp('>') || isOp('>=')) {
+          const op = next().value;
+          left = { type: 'BIN', op, left, right: parseAdd() };
+        } else if (eatKw('IS')) {
+          const not = eatKw('NOT');
+          expectKw('NULL');
+          left = { type: 'IS_NULL', expr: left, not };
+        } else if (isKw('NOT') && (isKw('IN', 1) || isKw('BETWEEN', 1) || isKw('LIKE', 1))) {
+          next();
+          left = parsePredicate(left, true);
+        } else if (isKw('IN') || isKw('BETWEEN') || isKw('LIKE')) {
+          left = parsePredicate(left, false);
+        } else {
+          break;
+        }
+      }
+      return left;
+    }
+
+    function parsePredicate(left, not) {
+      if (eatKw('IN')) {
+        expectOp('(');
+        if (isKw('SELECT')) {
+          const sub = parseSelectWithUnion();
+          expectOp(')');
+          return { type: 'IN_SUB', expr: left, sub, not };
+        }
+        const list = [];
+        do { list.push(parseExpr()); } while (eatOp(','));
+        expectOp(')');
+        return { type: 'IN_LIST', expr: left, list, not };
+      }
+      if (eatKw('BETWEEN')) {
+        const low = parseAdd();
+        expectKw('AND');
+        const high = parseAdd();
+        return { type: 'BETWEEN', expr: left, low, high, not };
+      }
+      if (eatKw('LIKE')) {
+        const pattern = parseAdd();
+        return { type: 'LIKE', expr: left, pattern, not };
+      }
+      throw new Error('Predikat tidak valid.');
+    }
+
+    function parseAdd() {
+      let left = parseMul();
+      while (isOp('+') || isOp('-') || isOp('||')) {
+        const op = next().value;
+        left = { type: 'BIN', op, left, right: parseMul() };
+      }
+      return left;
+    }
+
+    function parseMul() {
+      let left = parseUnary();
+      while (isOp('*') || isOp('/') || isOp('%')) {
+        const op = next().value;
+        left = { type: 'BIN', op, left, right: parseUnary() };
+      }
+      return left;
+    }
+
+    function parseUnary() {
+      if (eatOp('-')) return { type: 'UNARY', op: '-', expr: parseUnary() };
+      if (eatOp('+')) return parseUnary();
+      return parsePrimary();
+    }
+
+    function parsePrimary() {
+      const t = peek();
+      if (!t) throw new Error('Ekspresi tidak lengkap di akhir query.');
+      if (t.type === 'NUMBER' || t.type === 'STRING') { next(); return { type: 'LIT', value: t.value }; }
+      if (eatKw('NULL')) return { type: 'LIT', value: null };
+      if (eatKw('TRUE')) return { type: 'LIT', value: true };
+      if (eatKw('FALSE')) return { type: 'LIT', value: false };
+      if (eatKw('SYSDATE') || eatKw('CURRENT_DATE')) return { type: 'FUNC', name: 'SYSDATE', args: [] };
+      if (eatKw('EXISTS')) {
+        expectOp('(');
+        const sub = parseSelectWithUnion();
+        expectOp(')');
+        return { type: 'EXISTS', sub };
+      }
+      if (eatKw('CASE')) {
+        let base = null;
+        if (!isKw('WHEN')) base = parseExpr();
+        const whens = [];
+        while (eatKw('WHEN')) {
+          const cond = parseExpr();
+          expectKw('THEN');
+          const res = parseExpr();
+          whens.push({ cond, res });
+        }
+        const elseExpr = eatKw('ELSE') ? parseExpr() : null;
+        expectKw('END');
+        return { type: 'CASE', base, whens, elseExpr };
+      }
+      if (eatOp('(')) {
+        if (isKw('SELECT')) {
+          const sub = parseSelectWithUnion();
+          expectOp(')');
+          return { type: 'SUBQUERY_EXPR', sub };
+        }
+        const e = parseExpr();
+        expectOp(')');
+        return e;
+      }
+      if (t.type === 'IDENT' || (t.type === 'KW' && t.value !== 'FROM')) {
+        next();
+        const name = t.type === 'KW' ? t.value : t.value;
+        if (eatOp('(')) {
+          const fn = name.toUpperCase();
+          if (eatOp('*')) {
+            expectOp(')');
+            return { type: 'FUNC', name: fn, args: [{ type: 'STAR_ARG' }], distinct: false };
+          }
+          const distinct = eatKw('DISTINCT');
+          const args = [];
+          if (!isOp(')')) {
+            do { args.push(parseExpr()); } while (eatOp(','));
+          }
+          expectOp(')');
+          return { type: 'FUNC', name: fn, args, distinct };
+        }
+        if (eatOp('.')) {
+          const col = expectIdent();
+          return { type: 'COL', table: name.toUpperCase(), col: col.toUpperCase() };
+        }
+        return { type: 'COL', table: null, col: name.toUpperCase() };
+      }
+      throw new Error('Token tidak terduga: "' + (t.raw || t.value) + '".');
+    }
+
+    return parseAll();
+  }
+
+  function todayStr() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function combineScopes(outer, inner) {
+    const arr = [...outer, ...inner];
+    arr._outerLen = outer.length;
+    return arr;
+  }
+
+  function resolveCol(scopes, table, col) {
+    const outerLen = scopes._outerLen || 0;
+    const inner = scopes.slice(outerLen);
+    const outer = scopes.slice(0, outerLen);
+    if (table) {
+      const innerMatches = inner.filter(s => s.alias === table || s.tableName === table);
+      const outerMatches = outer.filter(s => s.alias === table || s.tableName === table).reverse();
+      const matches = [...innerMatches, ...outerMatches];
+      if (!matches.length) throw new Error('Tabel atau alias "' + table + '" tidak ditemukan.');
+      for (const m of matches) {
+        if (col in m.data) return m.data[col];
+        if (m.hiddenCols && m.hiddenCols.has(col)) {
+          throw new Error('Kolom "' + col + '" disembunyikan dari pratinjau web.');
+        }
+      }
+      throw new Error('Kolom "' + table + '.' + col + '" tidak ditemukan.');
+    }
+    let found = false;
+    let val = null;
+    for (const s of inner) {
+      if (col in s.data) {
+        if (found) throw new Error('Kolom "' + col + '" ambigu (muncul di lebih dari satu tabel). Gunakan alias tabel.');
+        found = true;
+        val = s.data[col];
+      }
+    }
+    if (found) return val;
+    for (let i = outer.length - 1; i >= 0; i--) {
+      if (col in outer[i].data) return outer[i].data[col];
+    }
+    for (const s of scopes) {
+      if (s.hiddenCols && s.hiddenCols.has(col)) {
+        throw new Error('Kolom "' + col + '" disembunyikan dari pratinjau web.');
+      }
+    }
+    throw new Error('Kolom "' + col + '" tidak ditemukan.');
+  }
+
+  function containsAggregate(expr) {
+    if (!expr) return false;
+    switch (expr.type) {
+      case 'FUNC':
+        if (AGGS.has(expr.name)) return true;
+        return expr.args.some(containsAggregate);
+      case 'BIN': return containsAggregate(expr.left) || containsAggregate(expr.right);
+      case 'UNARY': return containsAggregate(expr.expr);
+      case 'IS_NULL': return containsAggregate(expr.expr);
+      case 'BETWEEN': return containsAggregate(expr.expr) || containsAggregate(expr.low) || containsAggregate(expr.high);
+      case 'LIKE': return containsAggregate(expr.expr) || containsAggregate(expr.pattern);
+      case 'IN_LIST': return containsAggregate(expr.expr) || expr.list.some(containsAggregate);
+      case 'CASE': return containsAggregate(expr.base) || expr.whens.some(w => containsAggregate(w.cond) || containsAggregate(w.res)) || containsAggregate(expr.elseExpr);
+      default: return false;
+    }
+  }
+
+  function compareVals(a, b) {
+    if (a === null || a === undefined || b === null || b === undefined) return null;
+    if (typeof a === 'number' && typeof b === 'number') return a < b ? -1 : a > b ? 1 : 0;
+    const sa = String(a);
+    const sb = String(b);
+    return sa < sb ? -1 : sa > sb ? 1 : 0;
+  }
+
+  function evalExpr(expr, scopes, groupRows = null) {
+    if (!expr) return null;
+    switch (expr.type) {
+      case 'LIT': return expr.value;
+      case 'COL': {
+        if (scopes._aliases && !expr.table && expr.col in scopes._aliases) {
+          return scopes._aliases[expr.col];
+        }
+        return resolveCol(scopes, expr.table, expr.col);
+      }
+      case 'SUBQUERY_EXPR': {
+        const res = runSelect(expr.sub, scopes);
+        if (res.rows.length === 0) return null;
+        if (res.rows.length > 1) throw new Error('Subquery mengembalikan lebih dari satu baris.');
+        return res.rows[0][0];
+      }
+      case 'EXISTS': {
+        const res = runSelect(expr.sub, scopes);
+        return res.rows.length > 0;
+      }
+      case 'IN_SUB': {
+        const val = evalExpr(expr.expr, scopes, groupRows);
+        if (val === null || val === undefined) return null;
+        const res = runSelect(expr.sub, scopes);
+        let hasNull = false;
+        for (const r of res.rows) {
+          if (r[0] === null || r[0] === undefined) hasNull = true;
+          else if (compareVals(val, r[0]) === 0) return !expr.not;
+        }
+        if (hasNull) return null;
+        return expr.not;
+      }
+      case 'IN_LIST': {
+        const val = evalExpr(expr.expr, scopes, groupRows);
+        if (val === null || val === undefined) return null;
+        let hasNull = false;
+        for (const item of expr.list) {
+          const v = evalExpr(item, scopes, groupRows);
+          if (v === null || v === undefined) hasNull = true;
+          else if (compareVals(val, v) === 0) return !expr.not;
+        }
+        if (hasNull) return null;
+        return expr.not;
+      }
+      case 'IS_NULL': {
+        const val = evalExpr(expr.expr, scopes, groupRows);
+        const isNull = val === null || val === undefined;
+        return expr.not ? !isNull : isNull;
+      }
+      case 'BETWEEN': {
+        const v = evalExpr(expr.expr, scopes, groupRows);
+        const lo = evalExpr(expr.low, scopes, groupRows);
+        const hi = evalExpr(expr.high, scopes, groupRows);
+        if (v === null || lo === null || hi === null) return null;
+        const ok = compareVals(v, lo) >= 0 && compareVals(v, hi) <= 0;
+        return expr.not ? !ok : ok;
+      }
+      case 'LIKE': {
+        const v = evalExpr(expr.expr, scopes, groupRows);
+        const p = evalExpr(expr.pattern, scopes, groupRows);
+        if (v === null || p === null) return null;
+        const reStr = '^' + String(p).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/%/g, '.*').replace(/_/g, '.') + '$';
+        const ok = new RegExp(reStr, 'i').test(String(v));
+        return expr.not ? !ok : ok;
+      }
+      case 'UNARY': {
+        const v = evalExpr(expr.expr, scopes, groupRows);
+        if (expr.op === 'NOT') return v === null ? null : !v;
+        if (expr.op === '-') return v === null ? null : -Number(v);
+        return v;
+      }
+      case 'BIN': {
+        if (expr.op === 'AND') {
+          const l = evalExpr(expr.left, scopes, groupRows);
+          if (l === false) return false;
+          const r = evalExpr(expr.right, scopes, groupRows);
+          if (r === false) return false;
+          if (l === null || r === null) return null;
+          return Boolean(l && r);
+        }
+        if (expr.op === 'OR') {
+          const l = evalExpr(expr.left, scopes, groupRows);
+          if (l === true) return true;
+          const r = evalExpr(expr.right, scopes, groupRows);
+          if (r === true) return true;
+          if (l === null || r === null) return null;
+          return Boolean(l || r);
+        }
+        const l = evalExpr(expr.left, scopes, groupRows);
+        const r = evalExpr(expr.right, scopes, groupRows);
+        if (expr.op === '||') return (l ?? '') + '' + (r ?? '');
+        if (l === null || l === undefined || r === null || r === undefined) return null;
+        switch (expr.op) {
+          case '=': return compareVals(l, r) === 0;
+          case '!=': case '<>': return compareVals(l, r) !== 0;
+          case '<': return compareVals(l, r) < 0;
+          case '<=': return compareVals(l, r) <= 0;
+          case '>': return compareVals(l, r) > 0;
+          case '>=': return compareVals(l, r) >= 0;
+          case '+': return Number(l) + Number(r);
+          case '-': return Number(l) - Number(r);
+          case '*': return Number(l) * Number(r);
+          case '/': return Number(r) === 0 ? null : Number(l) / Number(r);
+          case '%': return Number(r) === 0 ? null : Number(l) % Number(r);
+        }
+        return null;
+      }
+      case 'CASE': {
+        const base = expr.base ? evalExpr(expr.base, scopes, groupRows) : null;
+        for (const w of expr.whens) {
+          const c = evalExpr(w.cond, scopes, groupRows);
+          if (expr.base ? compareVals(base, c) === 0 : Boolean(c)) {
+            return evalExpr(w.res, scopes, groupRows);
+          }
+        }
+        return expr.elseExpr ? evalExpr(expr.elseExpr, scopes, groupRows) : null;
+      }
+      case 'FUNC': {
+        const fn = expr.name;
+        if (AGGS.has(fn)) {
+          const rows = groupRows || [scopes];
+          if (fn === 'COUNT' && expr.args[0]?.type === 'STAR_ARG') return rows.length;
+          let vals = rows.map(r => evalExpr(expr.args[0], r)).filter(v => v !== null && v !== undefined);
+          if (expr.distinct) vals = [...new Set(vals.map(v => String(v)))].map(s => {
+            const orig = vals.find(v => String(v) === s);
+            return orig;
+          });
+          if (fn === 'COUNT') return vals.length;
+          if (!vals.length) return null;
+          if (fn === 'SUM') return vals.reduce((a, b) => a + Number(b), 0);
+          if (fn === 'AVG') return vals.reduce((a, b) => a + Number(b), 0) / vals.length;
+          if (fn === 'MIN') return vals.reduce((a, b) => compareVals(a, b) <= 0 ? a : b);
+          if (fn === 'MAX') return vals.reduce((a, b) => compareVals(a, b) >= 0 ? a : b);
+        }
+        const args = expr.args.map(a => evalExpr(a, scopes, groupRows));
+        switch (fn) {
+          case 'SYSDATE': return todayStr();
+          case 'TRUNC': {
+            const v = args[0];
+            if (v === null || v === undefined) return null;
+            if (typeof v === 'string') return v.slice(0, 10);
+            return Math.trunc(Number(v));
+          }
+          case 'TO_DATE': return args[0] ? String(args[0]).slice(0, 10) : null;
+          case 'TO_CHAR': return args[0] === null || args[0] === undefined ? null : String(args[0]);
+          case 'NVL': case 'COALESCE': return args.find(v => v !== null && v !== undefined) ?? null;
+          case 'ROUND': {
+            if (args[0] === null || args[0] === undefined) return null;
+            const d = Number(args[1] || 0);
+            const f = Math.pow(10, d);
+            return Math.round(Number(args[0]) * f) / f;
+          }
+          case 'UPPER': return args[0] === null ? null : String(args[0]).toUpperCase();
+          case 'LOWER': return args[0] === null ? null : String(args[0]).toLowerCase();
+          case 'LENGTH': return args[0] === null ? null : String(args[0]).length;
+          case 'SUBSTR': {
+            if (args[0] === null) return null;
+            const s = String(args[0]);
+            const start = Math.max(0, Number(args[1]) - 1);
+            return args[2] !== undefined ? s.substr(start, Number(args[2])) : s.substr(start);
+          }
+          case 'ABS': return args[0] === null ? null : Math.abs(Number(args[0]));
+          case 'CEIL': return args[0] === null ? null : Math.ceil(Number(args[0]));
+          case 'FLOOR': return args[0] === null ? null : Math.floor(Number(args[0]));
+          case 'MOD': return args[0] === null || args[1] === null ? null : Number(args[0]) % Number(args[1]);
+          default: throw new Error('Fungsi "' + fn + '" belum didukung.');
+        }
+      }
+    }
+    return null;
+  }
+
+  function loadSource(ref, outerScopes) {
+    if (!ref) return [{ alias: 'DUAL', tableName: 'DUAL', data: { DUMMY: 'X' }, cols: ['DUMMY'], hiddenCols: new Set() }];
+    if (ref.type === 'SUBQUERY') {
+      const res = runSelect(ref.sub, outerScopes);
+      const alias = ref.alias || 'SUBQUERY';
+      return res.rows.map(r => {
+        const obj = {};
+        res.columns.forEach((c, idx) => { obj[c] = r[idx]; });
+        return { alias, tableName: alias, data: obj, cols: res.columns, hiddenCols: new Set() };
+      });
+    }
+    if (ref.name === 'DUAL') {
+      return [{ alias: ref.alias, tableName: 'DUAL', data: { DUMMY: 'X' }, cols: ['DUMMY'], hiddenCols: new Set() }];
+    }
+    const tbl = activeDb[ref.name];
+    if (!tbl) throw new Error('Tabel "' + ref.name + '" tidak ditemukan.');
+    const hiddenCols = new Set(tbl.columns.filter(c => !tbl.visible.includes(c)));
+    return tbl.rows.map(r => {
+      const obj = {};
+      tbl.visible.forEach((c, idx) => { obj[c] = r[idx]; });
+      return { alias: ref.alias, tableName: ref.name, data: obj, cols: tbl.visible, hiddenCols };
+    });
+  }
+
+  function exprLabel(expr) {
+    if (expr.type === 'COL') return expr.col;
+    if (expr.type === 'FUNC') return expr.name + (expr.args[0]?.type === 'STAR_ARG' ? '(*)' : '');
+    return 'KOLOM';
+  }
+
+  function runSelect(stmt, outerScopes = []) {
+    if (stmt.type === 'UNION') {
+      const l = runSelect(stmt.left, outerScopes);
+      const r = runSelect(stmt.right, outerScopes);
+      let rows = [...l.rows, ...r.rows];
+      if (!stmt.all) {
+        const seen = new Set();
+        rows = rows.filter(row => {
+          const k = JSON.stringify(row);
+          if (seen.has(k)) return false;
+          seen.add(k);
+          return true;
+        });
+      }
+      return { columns: l.columns, rows };
+    }
+
+    const baseRows = loadSource(stmt.from, outerScopes).map(s => [s]);
+    let working = baseRows;
+
+    for (const j of stmt.joins) {
+      const rightList = loadSource(j.right, outerScopes);
+      const nextWorking = [];
+      if (j.joinType === 'CROSS') {
+        for (const l of working) {
+          for (const r of rightList) nextWorking.push([...l, r]);
+        }
+      } else if (j.joinType === 'INNER' || j.joinType === 'LEFT') {
+        const nullRight = { alias: j.right.alias || 'SUBQUERY', tableName: j.right.name || 'SUBQUERY', data: {}, cols: [], hiddenCols: new Set() };
+        if (rightList[0]) rightList[0].cols.forEach(c => { nullRight.data[c] = null; });
+        for (const l of working) {
+          let matched = false;
+          for (const r of rightList) {
+            const combined = [...l, r];
+            if (evalExpr(j.on, combineScopes(outerScopes, combined)) === true) {
+              nextWorking.push(combined);
+              matched = true;
+            }
+          }
+          if (!matched && j.joinType === 'LEFT') nextWorking.push([...l, nullRight]);
+        }
+      } else if (j.joinType === 'RIGHT' || j.joinType === 'FULL') {
+        const nullLeft = working[0] ? working[0].map(s => {
+          const d = {};
+          s.cols.forEach(c => { d[c] = null; });
+          return { alias: s.alias, tableName: s.tableName, data: d, cols: s.cols, hiddenCols: s.hiddenCols };
+        }) : [];
+        const matchedLeftIdx = new Set();
+        for (const r of rightList) {
+          let matched = false;
+          working.forEach((l, li) => {
+            const combined = [...l, r];
+            if (evalExpr(j.on, combineScopes(outerScopes, combined)) === true) {
+              nextWorking.push(combined);
+              matched = true;
+              matchedLeftIdx.add(li);
+            }
+          });
+          if (!matched && nullLeft.length) nextWorking.push([...nullLeft, r]);
+        }
+        if (j.joinType === 'FULL') {
+          const nullRight = { alias: j.right.alias || 'SUBQUERY', tableName: j.right.name || 'SUBQUERY', data: {}, cols: [], hiddenCols: new Set() };
+          if (rightList[0]) rightList[0].cols.forEach(c => { nullRight.data[c] = null; });
+          working.forEach((l, li) => {
+            if (!matchedLeftIdx.has(li)) nextWorking.push([...l, nullRight]);
+          });
+        }
+      }
+      working = nextWorking;
+    }
+
+    if (stmt.where) {
+      working = working.filter(scopes => evalExpr(stmt.where, combineScopes(outerScopes, scopes)) === true);
+    }
+
+    const hasAgg = Boolean(stmt.groupBy) || Boolean(stmt.having) ||
+      stmt.columns.some(c => c.type === 'EXPR' && containsAggregate(c.expr)) ||
+      (stmt.orderBy && stmt.orderBy.some(o => containsAggregate(o.expr)));
+
+    let groups;
+    if (hasAgg) {
+      if (stmt.groupBy) {
+        const map = new Map();
+        for (const scopes of working) {
+          const keyVals = stmt.groupBy.map(g => evalExpr(g, combineScopes(outerScopes, scopes)));
+          const key = JSON.stringify(keyVals);
+          if (!map.has(key)) map.set(key, []);
+          map.get(key).push(scopes);
+        }
+        groups = [...map.values()];
+      } else {
+        groups = working.length ? [working] : [[]];
+      }
+      if (stmt.having) {
+        const aliasedCols = stmt.columns.filter(c => c.type === 'EXPR' && c.alias);
+        groups = groups.filter(grp => {
+          const rep = grp[0] || [];
+          const sc = combineScopes(outerScopes, rep);
+          if (aliasedCols.length) {
+            const aliasMap = {};
+            for (const item of aliasedCols) {
+              aliasMap[item.alias.toUpperCase()] = evalExpr(item.expr, sc, grp);
+            }
+            sc._aliases = aliasMap;
+          }
+          return evalExpr(stmt.having, sc, grp) === true;
+        });
+      }
+    } else {
+      groups = working.map(s => [s]);
+    }
+
+    const colNames = [];
+    const projRows = [];
+    const sampleScopes = working[0] || loadSource(stmt.from, outerScopes);
+
+    // Resolve output column names
+    for (const item of stmt.columns) {
+      if (item.type === 'STAR') {
+        const targets = item.table ? sampleScopes.filter(s => s.alias === item.table || s.tableName === item.table) : sampleScopes;
+        if (item.table && !targets.length) throw new Error('Tabel atau alias "' + item.table + '" tidak ditemukan.');
+        for (const s of targets) {
+          for (const c of s.cols) colNames.push(c);
+        }
+      } else {
+        colNames.push(item.alias ? item.alias.toUpperCase() : exprLabel(item.expr));
+      }
+    }
+
+    const projected = groups.map(grp => {
+      const rep = grp[0] || [];
+      const rowVals = [];
+      const aliasMap = {};
+      for (const item of stmt.columns) {
+        if (item.type === 'STAR') {
+          const targets = item.table ? rep.filter(s => s.alias === item.table || s.tableName === item.table) : rep;
+          for (const s of targets) {
+            for (const c of s.cols) rowVals.push(s.data[c]);
+          }
+        } else {
+          const val = evalExpr(item.expr, combineScopes(outerScopes, rep), hasAgg ? grp : null);
+          rowVals.push(val);
+          if (item.alias) aliasMap[item.alias.toUpperCase()] = val;
+        }
+      }
+      return { rowVals, rep, grp, aliasMap };
+    });
+
+    if (stmt.orderBy) {
+      projected.sort((a, b) => {
+        for (const o of stmt.orderBy) {
+          let va, vb;
+          if (o.expr.type === 'LIT' && typeof o.expr.value === 'number') {
+            const idx = o.expr.value - 1;
+            va = a.rowVals[idx];
+            vb = b.rowVals[idx];
+          } else {
+            const sa = combineScopes(outerScopes, a.rep);
+            sa._aliases = a.aliasMap;
+            const sb = combineScopes(outerScopes, b.rep);
+            sb._aliases = b.aliasMap;
+            va = evalExpr(o.expr, sa, hasAgg ? a.grp : null);
+            vb = evalExpr(o.expr, sb, hasAgg ? b.grp : null);
+          }
+          if (va === null || va === undefined) return vb === null || vb === undefined ? 0 : 1;
+          if (vb === null || vb === undefined) return -1;
+          const cmp = compareVals(va, vb);
+          if (cmp !== 0) return o.dir === 'DESC' ? -cmp : cmp;
+        }
+        return 0;
+      });
+    }
+
+    let finalRows = projected.map(p => p.rowVals);
+    if (stmt.distinct) {
+      const seen = new Set();
+      finalRows = finalRows.filter(r => {
+        const k = JSON.stringify(r);
+        if (seen.has(k)) return false;
+        seen.add(k);
+        return true;
+      });
+    }
+    if (stmt.limit !== null && stmt.limit !== undefined) {
+      finalRows = finalRows.slice(0, stmt.limit);
+    }
+    return { columns: colNames, rows: finalRows };
+  }
+
+  function runDdl(stmt) {
+    if (stmt.type === 'CREATE_TABLE') {
+      if (activeDb[stmt.table]) throw new Error('Tabel "' + stmt.table + '" sudah ada.');
+      activeDb[stmt.table] = { columns: [...stmt.cols], visible: [...stmt.cols], rows: [] };
+      if (activeDb === db) { dbModified = true; byId('resetDb').hidden = false; }
+      return { message: 'Tabel ' + stmt.table + ' berhasil dibuat (' + stmt.cols.length + ' kolom).' };
+    }
+    const tbl = activeDb[stmt.table];
+    if (!tbl) throw new Error('Tabel "' + stmt.table + '" tidak ditemukan.');
+    if (stmt.type === 'ALTER_ADD') {
+      for (const c of stmt.cols) {
+        if (tbl.columns.includes(c)) throw new Error('Kolom "' + c + '" sudah ada pada ' + stmt.table + '.');
+        tbl.columns.push(c);
+        tbl.visible.push(c);
+        tbl.rows.forEach(r => r.push(null));
+      }
+      if (activeDb === db) { dbModified = true; byId('resetDb').hidden = false; }
+      return { message: stmt.cols.length + ' kolom berhasil ditambahkan ke ' + stmt.table + '.' };
+    }
+    if (stmt.type === 'ALTER_DROP') {
+      const idx = tbl.visible.indexOf(stmt.col);
+      if (idx === -1) throw new Error('Kolom "' + stmt.col + '" tidak ditemukan pada ' + stmt.table + '.');
+      tbl.visible.splice(idx, 1);
+      tbl.columns = tbl.columns.filter(c => c !== stmt.col);
+      tbl.rows.forEach(r => r.splice(idx, 1));
+      if (activeDb === db) { dbModified = true; byId('resetDb').hidden = false; }
+      return { message: 'Kolom ' + stmt.col + ' berhasil dihapus dari ' + stmt.table + '.' };
+    }
+    if (stmt.type === 'ALTER_MODIFY') {
+      return { message: 'Struktur kolom pada ' + stmt.table + ' berhasil diperbarui.' };
+    }
+    if (stmt.type === 'DROP_TABLE') {
+      delete activeDb[stmt.table];
+      if (activeDb === db) { dbModified = true; byId('resetDb').hidden = false; }
+      return { message: 'Tabel ' + stmt.table + ' berhasil dihapus.' };
+    }
+  }
+
+  function runDml(stmt) {
+    const tbl = activeDb[stmt.table];
+    if (!tbl) throw new Error('Tabel "' + stmt.table + '" tidak ditemukan.');
+    if (stmt.type === 'INSERT') {
+      const targetCols = stmt.cols || tbl.visible;
+      for (const c of targetCols) {
+        if (!tbl.visible.includes(c)) throw new Error('Kolom "' + c + '" tidak valid atau disembunyikan.');
+      }
+      for (const vals of stmt.rows) {
+        if (vals.length !== targetCols.length) throw new Error('Jumlah nilai tidak sesuai dengan jumlah kolom.');
+        const newRow = tbl.visible.map(() => null);
+        targetCols.forEach((c, idx) => {
+          const pos = tbl.visible.indexOf(c);
+          newRow[pos] = evalExpr(vals[idx], []);
+        });
+        tbl.rows.push(newRow);
+      }
+      if (activeDb === db) { dbModified = true; byId('resetDb').hidden = false; }
+      return { message: stmt.rows.length + ' baris berhasil ditambahkan ke ' + stmt.table + '.' };
+    }
+    if (stmt.type === 'UPDATE') {
+      let count = 0;
+      tbl.rows = tbl.rows.map(r => {
+        const obj = {};
+        tbl.visible.forEach((c, idx) => { obj[c] = r[idx]; });
+        const scopes = [{ alias: stmt.table, tableName: stmt.table, data: obj, cols: tbl.visible, hiddenCols: new Set() }];
+        if (!stmt.where || evalExpr(stmt.where, scopes) === true) {
+          count++;
+          const updated = [...r];
+          for (const s of stmt.sets) {
+            const idx = tbl.visible.indexOf(s.col);
+            if (idx === -1) throw new Error('Kolom "' + s.col + '" tidak ditemukan.');
+            updated[idx] = evalExpr(s.expr, scopes);
+          }
+          return updated;
+        }
+        return r;
+      });
+      if (activeDb === db) { dbModified = true; byId('resetDb').hidden = false; }
+      return { message: count + ' baris berhasil diperbarui pada ' + stmt.table + '.' };
+    }
+    if (stmt.type === 'DELETE') {
+      const before = tbl.rows.length;
+      tbl.rows = tbl.rows.filter(r => {
+        if (!stmt.where) return false;
+        const obj = {};
+        tbl.visible.forEach((c, idx) => { obj[c] = r[idx]; });
+        const scopes = [{ alias: stmt.table, tableName: stmt.table, data: obj, cols: tbl.visible, hiddenCols: new Set() }];
+        return evalExpr(stmt.where, scopes) !== true;
+      });
+      const count = before - tbl.rows.length;
+      if (activeDb === db) { dbModified = true; byId('resetDb').hidden = false; }
+      return { message: count + ' baris berhasil dihapus dari ' + stmt.table + '.' };
+    }
+  }
+
+  function execAst(s) {
+    if (s.type === 'SELECT' || s.type === 'UNION') return runSelect(s);
+    if (s.type === 'CREATE_TABLE' || s.type.startsWith('ALTER_') || s.type === 'DROP_TABLE') return runDdl(s);
+    return runDml(s);
+  }
+
+  return {
+    execute(sql, targetDb = db) {
+      activeDb = targetDb;
+      try {
+        const tokens = tokenize(sql);
+        const stmts = parse(tokens);
+        if (!stmts.length) throw new Error('Isi query SQL terlebih dahulu.');
+        const results = stmts.map(execAst);
+        return results.length === 1 ? results[0] : results[results.length - 1];
+      } finally {
+        activeDb = db;
+      }
+    },
+    executeOne(sql, targetDb = db) {
+      activeDb = targetDb;
+      try {
+        const tokens = tokenize(sql);
+        const stmts = parse(tokens);
+        if (!stmts.length) throw new Error('Isi query SQL terlebih dahulu.');
+        return execAst(stmts[0]);
+      } finally {
+        activeDb = db;
+      }
+    }
+  };
+})();
+
+function splitStatementsWithOffsets(sql) {
+  const list = [];
+  let start = 0;
+  let i = 0;
+  while (i < sql.length) {
+    const ch = sql[i];
+    if (ch === '-' && sql[i + 1] === '-') {
+      while (i < sql.length && sql[i] !== '\n') i++;
+    } else if (ch === '/' && sql[i + 1] === '*') {
+      i += 2;
+      while (i < sql.length && !(sql[i] === '*' && sql[i + 1] === '/')) i++;
+      i += 2;
+    } else if (ch === "'") {
+      i++;
+      while (i < sql.length) {
+        if (sql[i] === "'" && sql[i + 1] === "'") i += 2;
+        else if (sql[i] === "'") { i++; break; }
+        else i++;
+      }
+    } else if (ch === '"') {
+      i++;
+      while (i < sql.length && sql[i] !== '"') i++;
+      if (i < sql.length) i++;
+    } else if (ch === ';') {
+      const raw = sql.slice(start, i);
+      if (raw.trim()) list.push({ sql: raw, start, end: i + 1 });
+      i++;
+      start = i;
+    } else {
+      i++;
+    }
+  }
+  const tail = sql.slice(start);
+  if (tail.trim()) list.push({ sql: tail, start, end: sql.length });
+  return list;
+}
+
+function findStatementAtCursor(sql, cursorPos) {
+  const stmts = splitStatementsWithOffsets(sql);
+  if (!stmts.length) return null;
+  for (const s of stmts) {
+    if (cursorPos >= s.start && cursorPos <= s.end) return s;
+  }
+  for (let i = stmts.length - 1; i >= 0; i--) {
+    if (cursorPos > stmts[i].end) return stmts[i];
+  }
+  return stmts[0];
+}
+
+function renderResultTable(res) {
+  const scroll = document.createElement('div');
+  scroll.className = 'scroll';
+  const tableEl = document.createElement('table');
+  const header = document.createElement('thead');
+  const headRow = header.insertRow();
+  for (const col of res.columns) {
+    const th = document.createElement('th');
+    th.scope = 'col';
+    th.textContent = col;
+    headRow.append(th);
+  }
+  const body = document.createElement('tbody');
+  for (const row of res.rows) {
+    const tr = body.insertRow();
+    for (const val of row) {
+      const td = tr.insertCell();
+      if (val === null || val === undefined) {
+        td.textContent = 'NULL';
+        td.className = 'null-val';
+      } else {
+        td.textContent = typeof val === 'number' && !Number.isInteger(val) ? Number(val.toFixed(2)) : val;
+      }
+    }
+  }
+  tableEl.append(header, body);
+  scroll.append(tableEl);
+  return scroll;
+}
+
+function runQuery(mode = 'current') {
+  const fullSql = editor.value;
+  const box = byId('resultBox');
+  const listEl = byId('resultList');
+  const metaEl = byId('execMeta');
+  box.hidden = false;
+  listEl.replaceChildren();
+
+  if (!fullSql.trim()) {
+    const err = document.createElement('p');
+    err.className = 'error';
+    err.textContent = 'Isi query SQL terlebih dahulu sebelum menjalankan.';
+    listEl.append(err);
+    metaEl.textContent = '';
+    return;
+  }
+
+  let targets = [];
+  if (mode === 'current') {
+    const selStart = editor.selectionStart ?? 0;
+    const selEnd = editor.selectionEnd ?? 0;
+    if (selStart !== selEnd) {
+      const selected = fullSql.slice(selStart, selEnd);
+      targets = splitStatementsWithOffsets(selected);
+    } else {
+      const stmt = findStatementAtCursor(fullSql, selStart);
+      if (stmt) targets = [stmt];
+    }
+  } else {
+    targets = splitStatementsWithOffsets(fullSql);
+  }
+
+  if (!targets.length) {
+    const err = document.createElement('p');
+    err.className = 'error';
+    err.textContent = 'Tidak ada perintah SQL yang dapat dijalankan.';
+    listEl.append(err);
+    metaEl.textContent = '';
+    return;
+  }
+
+  const tTotal0 = performance.now();
+  let okCount = 0;
+  let errCount = 0;
+  let dmlTouched = false;
+
+  targets.forEach((item, idx) => {
+    const t0 = performance.now();
+    const multi = targets.length > 1;
+    const wrap = document.createElement('div');
+    if (multi) wrap.className = 'result-item';
+
+    try {
+      const res = SqlEngine.executeOne(item.sql);
+      const ms = Math.max(1, Math.round(performance.now() - t0));
+      okCount++;
+      const snippet = item.sql.trim().replace(/\s+/g, ' ').slice(0, 68);
+      if (multi) {
+        const head = document.createElement('div');
+        head.className = 'result-item-head';
+        const left = document.createElement('span');
+        const code = document.createElement('code');
+        code.textContent = snippet + (item.sql.trim().length > 68 ? '…' : '');
+        left.append('Perintah ' + (idx + 1) + ': ', code);
+        const right = document.createElement('span');
+        right.textContent = res.message ? ms + ' ms' : res.rows.length + ' baris · ' + ms + ' ms';
+        head.append(left, right);
+        wrap.append(head);
+      }
+      if (res.message) {
+        dmlTouched = true;
+        const p = document.createElement('p');
+        p.className = 'ok-msg';
+        p.textContent = res.message;
+        wrap.append(p);
+      } else {
+        wrap.append(renderResultTable(res));
+      }
+      if (!multi) {
+        metaEl.textContent = res.message ? ms + ' ms' : res.rows.length + ' baris · ' + ms + ' ms';
+      }
+    } catch (e) {
+      errCount++;
+      if (multi) {
+        const head = document.createElement('div');
+        head.className = 'result-item-head';
+        head.textContent = 'Perintah ' + (idx + 1) + ' · Gagal';
+        wrap.append(head);
+      } else {
+        metaEl.textContent = 'Gagal';
+      }
+      const err = document.createElement('p');
+      err.className = 'error';
+      err.textContent = e.message || 'Terjadi kesalahan saat menjalankan query.';
+      wrap.append(err);
+    }
+    listEl.append(wrap);
+  });
+
+  const totalMs = Math.max(1, Math.round(performance.now() - tTotal0));
+  if (targets.length > 1) {
+    metaEl.textContent = targets.length + ' perintah (' + okCount + ' berhasil' + (errCount ? ', ' + errCount + ' gagal' : '') + ') · ' + totalMs + ' ms';
+  }
+  byId('feedback').textContent = errCount ? 'Ada perintah yang gagal dijalankan.' : (targets.length > 1 ? targets.length + ' perintah berhasil dijalankan.' : 'Perintah berhasil dijalankan.');
+}
+
+function normalizeVal(v) {
+  if (v === null || v === undefined) return 'NULL';
+  if (typeof v === 'number') return Number(v.toFixed(2));
+  return String(v).trim();
+}
+
+function rowSignature(row) {
+  return JSON.stringify(row.map(normalizeVal));
+}
+
+function checkOrder(rows, order) {
+  if (!order || rows.length < 2) return true;
+  for (let i = 1; i < rows.length; i++) {
+    const prev = rows[i - 1][order.col];
+    const curr = rows[i][order.col];
+    if (prev === null || curr === null) continue;
+    if (order.dir === 'DESC' && prev < curr) return false;
+    if (order.dir === 'ASC' && prev > curr) return false;
+  }
+  return true;
+}
+
+function evaluateQueryAgainstCase(sql, item) {
+  if (item.verifyTable) {
+    const dbUser = structuredClone(data);
+    const dbExp = structuredClone(data);
+    const userRes = SqlEngine.executeOne(sql, dbUser);
+    if (!userRes.message) {
+      return { pass: false, userRes, reason: 'Soal ini menguji perintah DML/DDL (INSERT, UPDATE, DELETE, CREATE, atau ALTER), bukan SELECT.' };
+    }
+    SqlEngine.executeOne(item.solution, dbExp);
+    const uTbl = dbUser[item.verifyTable];
+    const eTbl = dbExp[item.verifyTable];
+    if (!uTbl) {
+      return { pass: false, userRes: null, reason: 'Tabel "' + item.verifyTable + '" tidak ditemukan setelah perintah dijalankan.' };
+    }
+    if (JSON.stringify(uTbl.visible) !== JSON.stringify(eTbl.visible)) {
+      return {
+        pass: false,
+        userRes: null,
+        reason: 'Struktur kolom tabel ' + item.verifyTable + ' belum sesuai. Seharusnya: ' + eTbl.visible.join(', ') + '.'
+      };
+    }
+    if (uTbl.rows.length !== eTbl.rows.length) {
+      return {
+        pass: false,
+        userRes: null,
+        reason: 'Jumlah baris pada ' + item.verifyTable + ' belum sesuai (' + uTbl.rows.length + ' baris, seharusnya ' + eTbl.rows.length + ' baris). Periksa kondisi WHERE atau nilai INSERT.'
+      };
+    }
+    const expCounts = new Map();
+    for (const r of eTbl.rows) {
+      const sig = rowSignature(r);
+      expCounts.set(sig, (expCounts.get(sig) || 0) + 1);
+    }
+    for (let i = 0; i < uTbl.rows.length; i++) {
+      const sig = rowSignature(uTbl.rows[i]);
+      const left = expCounts.get(sig) || 0;
+      if (left === 0) {
+        return {
+          pass: false,
+          userRes: null,
+          reason: 'Isi data pada tabel ' + item.verifyTable + ' belum sesuai setelah perintah dijalankan. Periksa nilai kolom atau kondisi WHERE.'
+        };
+      }
+      expCounts.set(sig, left - 1);
+    }
+    return {
+      pass: true,
+      userRes: { columns: uTbl.visible, rows: uTbl.rows.slice(-10) },
+      reason: 'Benar! Perubahan pada tabel ' + item.verifyTable + ' sudah sesuai dengan kunci jawaban Soal ' + (cases.indexOf(item) + 1) + '.'
+    };
+  }
+  const userRes = SqlEngine.executeOne(sql);
+  if (userRes.message) {
+    return { pass: false, userRes: null, reason: 'Gunakan perintah SELECT untuk menjawab studi kasus ini.' };
+  }
+  const expRes = SqlEngine.executeOne(item.solution);
+  if (userRes.columns.length !== expRes.columns.length) {
+    return {
+      pass: false,
+      userRes,
+      reason: 'Jumlah kolom belum sesuai: hasil Anda ' + userRes.columns.length + ' kolom, seharusnya ' + expRes.columns.length + ' kolom (' + item.expectedCols.join(', ') + ').'
+    };
+  }
+  if (userRes.rows.length !== expRes.rows.length) {
+    return {
+      pass: false,
+      userRes,
+      reason: 'Jumlah baris belum sesuai: hasil Anda ' + userRes.rows.length + ' baris, seharusnya ' + expRes.rows.length + ' baris. Periksa kembali kondisi WHERE, JOIN, atau HAVING.'
+    };
+  }
+  const expCounts = new Map();
+  for (const r of expRes.rows) {
+    const sig = rowSignature(r);
+    expCounts.set(sig, (expCounts.get(sig) || 0) + 1);
+  }
+  for (let i = 0; i < userRes.rows.length; i++) {
+    const sig = rowSignature(userRes.rows[i]);
+    const left = expCounts.get(sig) || 0;
+    if (left === 0) {
+      return {
+        pass: false,
+        userRes,
+        reason: 'Isi data belum sesuai pada baris ke-' + (i + 1) + '. Periksa kembali kolom yang dipilih, kondisi filter, atau fungsi agregasi.'
+      };
+    }
+    expCounts.set(sig, left - 1);
+  }
+  if (!checkOrder(userRes.rows, item.order)) {
+    return {
+      pass: false,
+      userRes,
+      reason: 'Data sudah sesuai, tetapi urutannya belum benar (harus urut ' + (item.order.dir === 'DESC' ? 'menurun' : 'menaik') + ' berdasarkan ' + item.order.label + ').'
+    };
+  }
+  return {
+    pass: true,
+    userRes,
+    reason: 'Benar! Query Anda sesuai dengan kunci jawaban Kasus ' + (cases.indexOf(item) + 1) + ' (' + userRes.rows.length + ' baris).'
+  };
+}
+
+function checkAnswer() {
+  const fullSql = editor.value;
+  const box = byId('resultBox');
+  const listEl = byId('resultList');
+  const metaEl = byId('execMeta');
+  box.hidden = false;
+  listEl.replaceChildren();
+
+  if (!fullSql.trim()) {
+    const err = document.createElement('p');
+    err.className = 'error';
+    err.textContent = 'Isi query SQL terlebih dahulu sebelum memeriksa jawaban.';
+    listEl.append(err);
+    metaEl.textContent = '';
+    return;
+  }
+
+  const selStart = editor.selectionStart ?? 0;
+  const selEnd = editor.selectionEnd ?? 0;
+  const targetSql = selStart !== selEnd
+    ? fullSql.slice(selStart, selEnd)
+    : (findStatementAtCursor(fullSql, selStart)?.sql || fullSql);
+
+  const item = cases[current];
+  const t0 = performance.now();
+  try {
+    const verdict = evaluateQueryAgainstCase(targetSql, item);
+    const ms = Math.max(1, Math.round(performance.now() - t0));
+    const banner = document.createElement('div');
+    banner.className = 'check-banner ' + (verdict.pass ? 'check-pass' : 'check-fail');
+    banner.textContent = verdict.reason;
+    listEl.append(banner);
+    if (verdict.userRes) {
+      listEl.append(renderResultTable(verdict.userRes));
+      metaEl.textContent = (verdict.pass ? 'Lulus · ' : 'Perlu diperbaiki · ') + verdict.userRes.rows.length + ' baris · ' + ms + ' ms';
+    } else {
+      metaEl.textContent = 'Perlu diperbaiki';
+    }
+    if (verdict.pass) {
+      SoundFX.playCorrect();
+      completed.add(current);
+      renderNavigation();
+      persist();
+      byId('feedback').textContent = 'Jawaban benar! Kasus ' + (current + 1) + ' ditandai selesai.';
+    } else {
+      SoundFX.playWrong();
+      byId('feedback').textContent = 'Jawaban belum sesuai, silakan periksa catatan koreksi.';
+    }
+  } catch (e) {
+    SoundFX.playWrong();
+    metaEl.textContent = 'Gagal';
+    const err = document.createElement('p');
+    err.className = 'error';
+    err.textContent = e.message || 'Terjadi kesalahan saat memeriksa query.';
+    listEl.append(err);
+    byId('feedback').textContent = 'Query gagal dijalankan saat pemeriksaan.';
+  }
+}
+
+byId('runCurrent').onclick = () => runQuery('current');
+byId('runAll').onclick = () => runQuery('all');
+byId('check').onclick = checkAnswer;
+function scrollCaretIntoView(val, pos) {
+  const lineIdx = val.slice(0, pos).split('\n').length - 1;
+  const cs = getComputedStyle(editor);
+  const lineHeight = parseFloat(cs.lineHeight) || 23.2;
+  const padTop = parseFloat(cs.paddingTop) || 14;
+  const caretTop = padTop + lineIdx * lineHeight;
+  const caretBottom = caretTop + lineHeight + 14;
+  if (caretBottom > editor.scrollTop + editor.clientHeight) {
+    editor.scrollTop = caretBottom - editor.clientHeight;
+  } else if (caretTop < editor.scrollTop + padTop) {
+    editor.scrollTop = Math.max(0, caretTop - padTop);
+  }
+}
+
+function updateEditorValue(val, selStart, selEnd = selStart) {
+  editor.value = val;
+  editor.selectionStart = selStart;
+  editor.selectionEnd = selEnd;
+  drafts[current] = val;
+  scrollCaretIntoView(val, selStart);
+  syncHighlight();
+  persist();
+}
+
+const INDENT_OPEN_RE = /(?:\(|\{|\b(?:CASE|WHEN|THEN|ELSE|BEGIN|SELECT|FROM|WHERE|GROUP\s+BY|HAVING|ORDER\s+BY|ON|SET|VALUES|UNION(?:\s+ALL)?))$/i;
+
+editor.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+    e.preventDefault();
+    runQuery(e.shiftKey ? 'all' : 'current');
+    return;
+  }
+  if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+    if (e.key === 'Enter') SoundFX.playKey('enter');
+    else if (e.key === 'Backspace' || e.key === 'Delete') SoundFX.playKey('back');
+    else if (e.key === ' ') SoundFX.playKey('space');
+    else if (e.key.length === 1 || e.key === 'Tab') SoundFX.playKey('normal');
+  }
+  const val = editor.value;
+  const start = editor.selectionStart ?? 0;
+  const end = editor.selectionEnd ?? 0;
+
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    if (start === end && !e.shiftKey) {
+      updateEditorValue(val.slice(0, start) + '  ' + val.slice(end), start + 2);
+      return;
+    }
+    const lineStart = val.lastIndexOf('\n', start - 1) + 1;
+    let lineEnd = val.indexOf('\n', end);
+    if (lineEnd === -1) lineEnd = val.length;
+    const block = val.slice(lineStart, lineEnd);
+    const lines = block.split('\n');
+    let firstDelta = 0;
+    let totalDelta = 0;
+    const nextLines = lines.map((ln, idx) => {
+      if (e.shiftKey) {
+        const m = ln.match(/^ {1,2}/);
+        const rem = m ? m[0].length : 0;
+        if (idx === 0) firstDelta = -rem;
+        totalDelta -= rem;
+        return ln.slice(rem);
+      }
+      if (idx === 0) firstDelta = 2;
+      totalDelta += 2;
+      return '  ' + ln;
+    });
+    const nextVal = val.slice(0, lineStart) + nextLines.join('\n') + val.slice(lineEnd);
+    updateEditorValue(nextVal, Math.max(lineStart, start + firstDelta), Math.max(lineStart, end + totalDelta));
+    return;
+  }
+
+  if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    e.preventDefault();
+    const lineStart = val.lastIndexOf('\n', start - 1) + 1;
+    const lineBefore = val.slice(lineStart, start);
+    const baseIndent = (lineBefore.match(/^[ \t]*/) || [''])[0];
+    const trimmed = lineBefore.replace(/--.*$/, '').trimEnd();
+    const shouldIndent = INDENT_OPEN_RE.test(trimmed);
+    const nextIndent = shouldIndent ? baseIndent + '  ' : baseIndent;
+    const nextChar = val[end] || '';
+    const isBracketPair = (trimmed.endsWith('(') && nextChar === ')') || (trimmed.endsWith('{') && nextChar === '}');
+    if (isBracketPair) {
+      const insert = '\n' + nextIndent + '\n' + baseIndent;
+      updateEditorValue(val.slice(0, start) + insert + val.slice(end), start + 1 + nextIndent.length);
+    } else {
+      const insert = '\n' + nextIndent;
+      updateEditorValue(val.slice(0, start) + insert + val.slice(end), start + insert.length);
+    }
+    return;
+  }
+
+  if ((e.key === ')' || e.key === '}') && start === end) {
+    const lineStart = val.lastIndexOf('\n', start - 1) + 1;
+    const lineBefore = val.slice(lineStart, start);
+    if (/^ {2,}$/.test(lineBefore)) {
+      e.preventDefault();
+      const nextVal = val.slice(0, start - 2) + e.key + val.slice(end);
+      updateEditorValue(nextVal, start - 1);
+    }
+  }
+});
+renderCase(current);
+</script>
+</body>
+</html>
